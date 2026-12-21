@@ -1,0 +1,1461 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0d1235">
+  <meta name="description" content="把概念、原理和应用场景配成一组。180 组 A 股量化题，支持手机闯关和导入自己的题库。">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:,">
+  <title>量化知识消消乐 · 量化游乐场 Quant Playground</title>
+  <style>:root{
+  color-scheme:dark;
+  font-family:"PingFang SC","Microsoft YaHei", "Noto Sans CJK SC",sans-serif;
+  --text:#f5f7ff;--dim:#bbbfe8;--gold:#ffda62;--mint:#71ffdd;--edge:#0a0c2b;
+  --digits:"SFMono-Bold","Cascadia Mono","Courier New",monospace;
+  --gap:clamp(10px,1.6vh,16px);
+  --tile:clamp(65px,8.8vh,98px);
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#101537;color:var(--text);overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:none;appearance:none;background:none;padding:0;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent;transition:filter .14s,transform .14s,background-color .14s}
+button:disabled{opacity:.5;cursor:default}
+button:enabled:active{transform:translateY(2px)}
+:focus-visible{outline:3px solid #fffc9d;outline-offset:4px}
+button svg,button img,.deco,.brand img{pointer-events:none}
+button,i,.brand,.bar,.actions,.stats,.stats>div,.bottom,.progress,.top,nav,header,h2,.row{display:flex;align-items:center}
+button,i{justify-content:center}
+svg{width:1.15em;height:1.15em;display:block;flex-shrink:0}
+[hidden]{display:none!important}
+#sky{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-2}
+.pixel{image-rendering:pixelated;display:block;width:100%;user-select:none}
+header{justify-content:space-between;width:min(1280px,93%);margin:auto;height:clamp(62px,8.3vh,90px)}
+.brand{font-weight:900;font-size:20px;letter-spacing:2px;gap:11px;line-height:1.16}
+.brand small{display:block;font:700 9px/1.1 var(--digits);margin-top:5px;color:#a1b2ed;letter-spacing:1.15px}
+.brand .pixel{width:45px;transform:rotate(-8deg);filter:drop-shadow(0 4px 0 #12143a)}
+nav{gap:12px}
+.nav,.dark,#close{background:#1d2551e6;border:1px solid #48527d;border-bottom-width:2px;box-shadow:0 3px 0 #0a0d28aa,inset 0 2px #ffffff0a}
+.nav{height:39px;padding:0 15px;border-radius:11px;gap:7px;font-weight:600;font-size:14px}
+.nav i{font-size:17px;color:#c8d5ff}
+.sound{width:42px;padding:0}
+#errCount{font:900 12px var(--digits);color:white;background:#e35a85;padding:2px 5px;border-radius:9px}
+main{width:min(980px,91vw);margin:0 auto;position:relative}
+.hero{text-align:center;position:relative;padding:clamp(6px,1.4vh,32px) 0 clamp(17px,2.7vh,37px);isolation:isolate}
+h1{display:inline-flex;position:relative;margin:0;font-size:clamp(43px,6.75vh,75px);line-height:1.24;font-weight:1000;color:#fffcfa;
+  transform:skew(-5deg);letter-spacing:.055em;filter:drop-shadow(0 4px 0 #101136) drop-shadow(0 0 25px #705cff35)}
+h1 span,h1 em{-webkit-text-stroke:.035em currentColor;paint-order:stroke fill;text-shadow:0 .06em #94adff,0 .1em #5366bd}
+h1 em{font-style:normal;color:#ffe275;text-shadow:0 .06em #ff9c32,0 .10em #b95635}
+h1:after,h1:before{content:'';position:absolute;top:32%;left:-.92em;width:.46em;height:.5em;background:#ffe678;clip-path:polygon(42% 0,58% 0,58% 22%,70% 22%,70% 38%,100% 38%,100% 60%,70% 60%,70% 74%,58% 74%,58% 100%,42% 100%,42% 74%,30% 74%,30% 60%,0 60%,0 38%,30% 38%,30% 22%,42% 22%)}
+h1:after{left:auto;right:-.8em;top:24%;background:#91fff9;transform:scale(.8)}
+.hero p{margin:clamp(12px,2.1vh,22px) 0 0;letter-spacing:1px;font-weight:500;font-size:16px;color:#dedfff;text-shadow:0 2px 0 #11103c}
+.hero strong{font-weight:700;color:#ffdf79}
+.deco{z-index:-1;position:absolute;animation:drift 5s ease-in-out infinite}
+.planet{width:clamp(150px,min(17vw,25vh),248px);left:-4%;top:-2%;filter:drop-shadow(0 0 26px #4899ff44)}
+.cat{right:1%;width:clamp(104px,15vh,161px);bottom:1%;rotate:10deg;animation-delay:-2.4s;filter:drop-shadow(0 6px 3px #12112d73)}
+@keyframes drift{50%{transform:translateY(-6px)}}
+.machine{position:relative;border-radius:26px;border:2px solid #6472bf;background:linear-gradient(175deg,#2a3266 0%,#1b2150 48%,#1e214e 100%);padding:0 clamp(16px,2vw,27px);
+  box-shadow:0 0 0 4px #101432,inset 0 3px #b9bdff27,inset 0 -4px #101538aa,0 7px 0 3px #121039,0 20px 36px #08062357}
+.bar,.bottom{gap:12px;justify-content:space-between}
+.bar{min-height:clamp(62px,8.4vh,82px);border-bottom:1px solid #505b95;box-shadow:0 1px #101436}
+.stage{font-size:16px;gap:10px;font-weight:800;letter-spacing:.3px;white-space:nowrap;border-radius:10px;min-height:40px}
+.stage img{width:22px}
+.stage strong{font-size:16px;font-weight:600;color:#e8eaff;border-left:2px solid #58639c;padding-left:12px;line-height:1.1}
+#lvnum{color:#ffdf7c}
+.stage i{margin-left:-5px;color:#bdc5ff}
+.stats{gap:clamp(18px,2.2vw,39px)}
+.stats>div{gap:7px;font-size:14px;font-weight:600;color:#ced5f9}
+.stats b{font:900 23px/1 var(--digits);color:#fff;letter-spacing:-.5px;text-shadow:0 2px #101531}
+.stats img{width:25px;filter:drop-shadow(0 2px #14163f)}
+.stats #score{color:#ffe775}
+.actions{gap:11px}
+.dark,.hint,.cta{height:38px;font-size:15px;font-weight:700;gap:6px;padding:0 14px;border-radius:11px;white-space:nowrap}
+.dark{background:#354074;border-color:#6672ad}
+.hint,.cta{color:#482a16;background:linear-gradient(#ffeb91,#ffcc52);border:1px solid #ffed9a;box-shadow:0 3px #cc772a,0 5px #101634,inset 0 -2px #ffbb4b}
+.hint img{width:17px;filter:drop-shadow(1px 0 0 #874818) drop-shadow(-1px -1px 0 #a05317)}
+.hint b{display:block;background:#995327;color:#fff2b6;font:900 14px/19px var(--digits);min-width:19px;border-radius:6px}
+#board{display:grid;grid-template-columns:23fr 36fr 41fr;gap:clamp(12px,1.55vw,20px)}
+.col{min-width:0;--accent:#71edff;--top:#b6f6ff;--end:#8ae2ff;--rim:#4dc6f0;--bottom:#378fbf;--ink:#133968;--pic:#1c659a}
+.col.c1{--accent:#c1a2ff;--top:#e6daff;--end:#c9b5ff;--rim:#b795f6;--bottom:#7d5bc8;--ink:#392463;--pic:#604399}
+.col.c2{--accent:#ffda73;--top:#fff0bb;--end:#ffda88;--rim:#ffc558;--bottom:#cd8237;--ink:#633617;--pic:#c46121}
+h3{display:flex;align-items:center;justify-content:center;gap:7px;margin:0;font-size:16px;color:var(--accent);height:clamp(47px,6.9vh,64px);letter-spacing:1.5px;text-shadow:0 2px #0b1135}
+h3:before,h3:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--accent));opacity:.32;margin:0 10px 0 0}
+h3:after{transform:scaleX(-1);margin:0 0 0 10px}
+h3 i{font-size:18px}
+.stack{display:grid;gap:var(--gap)}
+.slot{position:relative;height:var(--tile);border-radius:14px;background:#121739;box-shadow:inset 0 3px 4px #06092d77,0 1px #555792}
+.tile{position:relative;isolation:isolate;width:100%;height:calc(100% - 5px);color:var(--ink);
+  background:linear-gradient(170deg,var(--top),var(--end));border-radius:13px;border:2px solid #ffffff8c;
+  font-size:clamp(15px,1.22vw,18px);font-weight:650;line-height:1.45;padding:4px 12px;gap:10px;
+  box-shadow:0 2px 0 var(--rim),0 5px 0 var(--bottom),0 7px 0 1px #0c1033, inset 0 2px #ffffff50,inset 0 -2px #fff1;
+  transition:transform .14s,filter .14s,box-shadow .16s;overflow-wrap:anywhere}
+.tile:after{content:'';position:absolute;width:13px;height:3px;left:6px;top:4px;border-radius:4px;background:#fffa;box-shadow:16px 0 #ffffff69;pointer-events:none}
+.tile>span{display:block;text-wrap:balance}
+.phrase{display:inline-block;max-width:100%;vertical-align:middle}
+#modalBody .share{margin:16px auto 0;gap:7px;color:#97f8dc;font-weight:600;min-height:34px}
+#modalBody .share:disabled{cursor:progress}
+#poster{display:block;width:min(100%,350px);margin:auto;border-radius:14px}
+@media(min-width:691px) and (min-height:756px) and (max-height:822px){
+  .hero{padding:5px 0 19px}.hero h1{font-size:49px}.hero p{font-size:15px;margin-top:12px}
+  .bar{min-height:62px}.bottom{min-height:53px}.planet{width:169px;left:0}.cat{width:104px;right:3%}
+}
+.c0 .tile{font-size:clamp(17px,1.46vw,21px);font-weight:800;padding:4px 7px}
+.c0 .tile i{flex:none;color:var(--pic);font-size:22px}
+.tile[aria-pressed=true]{transform:translateY(3px);box-shadow:0 0 0 3px #fff,0 3px 0 3px var(--bottom),0 0 0 7px var(--accent),0 0 22px var(--accent);filter:brightness(1.06)}
+.tile[aria-pressed=true]:before{content:"✓";position:absolute;right:-5px;top:-7px;width:21px;height:21px;border-radius:50%;line-height:21px;background:var(--ink);color:#fff;font-size:15px;font-weight:900;box-shadow:0 0 0 2px white}
+.tile.deal{animation:deal .28s ease-out backwards;animation-delay:var(--delay)}
+.tile.wrong{animation:shake .32s linear;box-shadow:0 0 0 4px #ff7197,0 0 17px #fe417b}
+.tile.hit{animation:pop .45s ease-in forwards}
+.gone{height:100%;display:grid;place-content:center;color:var(--accent);opacity:.54}
+.gone svg{font-size:23px}
+.c0 .gone{display:flex;align-items:center;gap:6px;font-size:14px}
+.bottom{min-height:clamp(52px,7.5vh,73px);color:#cfd7ff;font-weight:500;font-size:14px}
+.progress{gap:12px;margin-right:auto}
+#pips{display:flex;gap:5px}
+#pips i{height:11px;width:29px;border-radius:4px;background:#0e1336;box-shadow:0 1px #565987,inset 0 1px #0c0a2d}
+#pips i.on{background:#62f7cf;box-shadow:0 0 9px #57ffca66,inset 0 2px #a8ffe2}
+#count{font-family:var(--digits);font-size:15px;color:white}
+.mini{width:17px}.quiet{gap:6px;border-radius:4px;min-height:34px}
+#review{color:#8ff9dd}
+#live,#storageNote{text-align:center;max-width:790px;line-height:1.6;font-size:15px;margin:21px auto;color:#eef3ff;font-weight:500;text-shadow:0 1px 3px #101432}
+#live:empty{margin:0}
+#live:not(:empty),#storageNote{background:#121739e6;padding:10px 14px;border:1px solid #6e73af;border-radius:14px}
+#live b{color:var(--mint)}#live.bad b{color:#ff9eb6}
+#live .explain{display:inline;color:var(--gold);font-weight:bold;margin-left:8px;text-decoration:underline;text-underline-offset:3px}
+@media(hover:hover){
+  button:enabled:hover{filter:brightness(1.13)}
+  .tile[aria-pressed=false]:enabled:hover{transform:translateY(-3px);filter:brightness(1.045) saturate(1.12)}
+}
+@keyframes deal{from{opacity:0;transform:translateY(-12px) scale(.97)}}
+@keyframes pop{25%{transform:scale(1.05);filter:brightness(1.35)}100%{opacity:0;transform:scale(.6)}}
+@keyframes shake{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+.spark{position:fixed;z-index:4;pointer-events:none;image-rendering:pixelated}
+dialog{width:min(500px,92vw);max-height:88vh;max-height:88dvh;padding:0;border:2px solid #7680cd;border-radius:22px;background:#1a204a;color:var(--text);box-shadow:0 8px 0 #101233,0 25px 80px #05062199;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#57659e transparent}
+dialog[open]{animation:deal .18s ease-out both}
+dialog::backdrop{background:#030720be;backdrop-filter:blur(5px)}
+body:has(dialog[open]){overflow:hidden}
+.top{position:sticky;top:0;z-index:2;justify-content:space-between;border-bottom:1px solid #535a90;padding:15px 22px;background:#262d60}
+h2{font-weight:800;font-size:20px;margin:0}
+#close{width:32px;height:32px;border-radius:9px}
+#modalBody{padding:20px 22px 24px;font-size:15px;line-height:1.7;color:#e2e8ff}
+#modalBody p{margin:0 0 14px}
+#modalBody strong{color:var(--gold)}
+#modalBody small{color:#c0caee;font-size:13px;line-height:1.55}
+#modalBody .row{flex-wrap:wrap;justify-content:center;gap:12px;margin-top:19px}
+#modalBody .dark,.cta{height:43px;padding:0 21px}
+.chooser{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.chooser button{display:grid;gap:5px;text-align:center;padding:12px;border:1px solid #505f9e;border-radius:14px;background:#292f63;font-weight:700}
+.chooser .current{border-color:#65eacd;background:#224562}
+.rank{display:flex;align-items:center;justify-content:center;gap:5px;height:26px}
+.rank img{width:23px}.rank .empty{filter:grayscale(1);opacity:.23}
+.finish{text-align:center}.finish .rank{height:62px;gap:12px}.finish .rank img{width:44px}
+.finish .rank img:nth-child(2){width:55px;transform:translateY(-8px)}
+.points{display:block;font-size:26px;letter-spacing:1px}
+details,.lesson{border:1px solid #49518b;border-radius:12px;padding:11px 14px;background:#262e60;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;color:#8ee8ff}
+details p,.lesson p{margin:6px 0!important}
+.tip{color:#ffe4aa}
+.lesson .dark{margin-top:12px!important}
+.note{text-align:center}
+.bonus{position:fixed;color:#fff18d;text-shadow:0 2px 0 #402563,0 0 5px #381550;font:bold 27px var(--digits);z-index:4;pointer-events:none}
+@media(min-width:1500px){main{width:min(1090px,80vw)}}
+@media(max-width:1050px){
+  .planet{left:-3%;width:17vw}.cat{width:12vw;right:1.4%}
+  .tile{padding:4px 10px} .c0 .tile i{font-size:18px}
+  .hero h1{font-size:clamp(40px,5.4vw,57px)}
+}
+@media(max-width:830px){
+  main{width:94vw} .stats>div{gap:4px}.stats img{width:20px}.stats{gap:11px}
+  .dark,.hint{padding:0 10px}.stage{gap:6px}.stage strong{padding-left:7px}
+  .stage img{width:17px}.stats b{font-size:20px}
+  .actions{gap:7px} .tile{font-size:15px}.c0 .tile{font-size:16px;gap:5px}
+  #board{grid-template-columns:24fr 36fr 40fr}
+  .c0 .tile i{display:none}.hero{padding:14px 0 22px}.hero p{font-size:14px}
+  .cat{bottom:6%}.planet{top:12%}
+}
+@media(max-width:690px){
+  :root{--tile:clamp(77px,10.1svh,98px);--gap:11px}
+  header{height:61px;width:92vw}.brand{font-size:16px;gap:7px;letter-spacing:1px}
+  .brand small{font-size:7px;letter-spacing:.9px;margin-top:3px}
+  .brand .pixel{width:31px}
+  nav{gap:8px}.nav{width:35px;height:34px;padding:0;border-radius:10px;position:relative}
+  .nav span{display:none}#errCount{position:absolute;right:-5px;top:-7px;font-size:10px}
+  .hero h1{font-size:clamp(27px,7vw,37px)}.hero p{font-size:13px;letter-spacing:0;margin-top:11px}
+  h1:before,h1:after{display:none}.hero{padding:9px 0 17px}
+  .planet{width:19vw;top:5%;left:-3%}.cat{width:14vw;bottom:22%;right:0}
+  .machine{padding:0 11px;border-radius:18px;border-width:1.5px;box-shadow:0 0 0 2px #101432,inset 0 2px #b9bdff33,0 5px 0 2px #151344,0 15px 32px #08062360}
+  .bar{display:grid;grid-template-columns:1fr auto;gap:0 6px;padding:7px 2px 10px}
+  .stage{justify-self:start;min-height:30px;font-size:14px;gap:8px}.stage strong{font-size:14px}
+  .stats{grid-row:2;gap:18px;margin-top:6px}.stats>div{font-size:12px}.stats b{font-size:17px}.stats img{width:17px}
+  .actions{grid-column:2;grid-row:1/3}.actions button{height:33px;font-size:13px;padding:0 8px;gap:4px}.hint img{width:14px}
+  .hint b{font-size:12px;min-width:16px;line-height:16px}.dark i{font-size:14px}
+  #board{gap:10px;grid-template-columns:23fr 36fr 41fr}
+  h3{font-size:14px;height:42px;letter-spacing:0;gap:5px}h3 i{font-size:15px}h3:before,h3:after{display:none}
+  .slot,.tile{border-radius:10px}
+  .tile,.c0 .tile{padding:4px 5px;font-size:clamp(13px,3.46vw,16px);line-height:1.36;border-width:1px}
+  .c0 .tile{font-size:clamp(15px,3.95vw,17px)}
+  .tile:after{width:9px;height:2px;top:3px;left:5px;box-shadow:11px 0 #fff6}
+  .tile[aria-pressed=true]{box-shadow:0 0 0 2px white,0 0 0 4px var(--accent),0 0 14px var(--accent)}
+  .tile[aria-pressed=true]:before{font-size:12px;line-height:16px;width:16px;height:16px}
+  .c0 .gone{font-size:12px;gap:3px;text-align:center}.gone svg{font-size:15px}.c0 .gone svg{display:none}
+  .bottom{font-size:12px;gap:10px;min-height:50px}.progress{gap:6px}
+  #pips{gap:3px}#pips i{width:12px;height:9px} #count{font-size:13px}
+  .quiet{gap:3px}
+  #live,#storageNote{font-size:14px;text-align:left;margin:14px auto}
+  #modalBody{font-size:14px;padding:16px}
+  #modalBody .row{gap:8px}#modalBody .dark,.cta{font-size:14px;padding:0 13px}
+}
+@media(max-width:410px){
+  .actions #mix span,.bottom .progress span{display:none}.actions #mix{width:33px}
+  .tile{line-height:1.28} .cat{right:-1%;bottom:32%}
+  .progress{gap:6px}.quiet{font-size:12px}
+}
+@media(max-width:362px){
+  :root{--tile:84px}
+  .machine{padding:0 8px} .tile{font-size:12px}.c0 .tile{font-size:14px}.hero h1{font-size:24px}.hero p{font-size:12px}
+  .stats{gap:9px}#board{gap:9px}.stage{gap:5px}.stage img{width:14px}
+  .c0 .tile{padding-inline:3px} .phrase{display:inline} .bottom{gap:5px}#review i{display:none}
+}
+@media(min-width:691px) and (max-height:755px){
+  :root{--tile:clamp(57px,9.3vh,70px);--gap:10px}
+  header{height:58px}.hero{padding:2px 0 17px}.hero h1{font-size:44px}.hero p{font-size:14px;margin-top:10px}
+  .planet{width:155px;top:-10px;left:1%}.cat{width:90px;bottom:2%;right:7%}
+  .bar{min-height:58px}h3{height:42px}.bottom{min-height:49px}
+  #live{margin-top:15px}
+}
+@media(min-width:691px) and (max-width:830px){.planet{width:16vw;left:0}.cat{width:11vw;right:2%}}
+
+/* Difficulty switch and collection. */
+header{position:relative}
+#modes,.tabs{display:flex;align-items:center;padding:4px;background:#0d1335e6;border:1px solid #454d86;border-radius:15px;gap:3px}
+#modes{position:absolute;left:50%;transform:translateX(-50%)}
+#modes button,.tabs button{flex:1;min-width:84px;gap:7px;font-size:15px;font-weight:750;color:#bec9f1;height:34px;letter-spacing:.5px;border-radius:10px}
+#modes i{height:13px;gap:2px;align-items:flex-end}
+#modes u{height:6px;width:3px;background:currentColor}
+#modes u:nth-child(2){height:10px}
+#modes u:nth-child(3){height:14px}
+#modes button:nth-child(1),.tabs button:nth-child(1){--active:#72f4e8;--shine:#30b798}
+#modes button:nth-child(2),.tabs button:nth-child(2){--active:#d2b9ff;--shine:#9866d8}
+#modes button:nth-child(3),.tabs button:nth-child(3){--active:#ffdc72;--shine:#e08534}
+#modes button[aria-pressed=true],.tabs button[aria-pressed=true]{background:var(--active);color:#17204a;box-shadow:inset 0 2px #ffffff70,0 2px var(--shine)}
+#owned{color:#89f7df;font:700 13px var(--digits)}
+.tabs{margin:0 0 12px}
+.collection{font-size:14px;color:var(--mint);margin-top:6px}
+.shelf{font-size:15px;width:100%;display:grid;grid-template-columns:7em auto 4em 16px;gap:8px;text-align:left;padding:12px 0;border-bottom:1px solid #364173}
+.shelf span{height:7px;background:#101633;border-radius:5px;overflow:hidden}
+.shelf span i{background:var(--mint);height:100%;border-radius:inherit}
+.shelf small{text-align:right}
+.shelf svg{transform:rotate(-90deg)}
+#modalBody .tabs button{min-width:0}
+.c0 .tile i{font-size:19px}
+.c0 .tile{font-size:clamp(16px,1.42vw,20px);gap:6px}
+@media(max-width:1220px){nav{gap:8px}.nav{padding:0 10px}.sound{padding:0}#owned{display:none}}
+@media(max-width:1060px){.nav span{display:none}.nav{padding:0;width:38px;position:relative}#errCount{position:absolute;right:-6px;top:-8px}.c0 .tile i{display:none}}
+@media(max-width:830px){#modes button{min-width:68px;font-size:14px}.brand{font-size:16px}.brand .pixel{width:36px}.nav{width:35px}.stage strong{font-size:14px}}
+@media(max-width:690px){
+  header{height:102px;align-items:flex-start;padding-top:12px}
+  #modes{top:57px;padding:3px}#modes button{height:30px;min-width:78px}
+  .brand{gap:6px}.brand .pixel{width:31px}
+  .c0 .tile{font-size:clamp(14px,3.75vw,17px);padding-inline:4px}
+  .hero{padding:5px 0 13px}
+  .stage{gap:5px}.stage strong{font-size:13px;padding-left:5px}
+  .top{padding:12px 15px}h2{font-size:17px}
+  .shelf{font-size:14px}
+  :root{--tile:clamp(76px,9.7svh,92px)}
+}
+@media(max-width:362px){
+  .brand{font-size:14px}.brand .pixel{width:26px}.brand small{letter-spacing:.4px}
+  nav{gap:6px}.nav{width:32px} .stage{font-size:13px;gap:4px}.stage img{width:12px}
+  .stats{gap:8px}.c0 .tile{font-size:13px}.tile{padding-inline:3px}
+  :root{--tile:82px} .c2 .tile{font-size:12px}
+}
+/* A separate dock keeps the board and help controls stable on phones. */
+.dock{display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,42px);margin:21px auto max(14px,env(safe-area-inset-bottom));width:fit-content;padding:1px 21px;background:#0c1031ed;border:1px solid #4b538a;border-radius:24px}
+.dock>*{font-size:15px;font-weight:650;gap:7px;display:inline-flex;align-items:center;text-decoration:none;color:#e0e5ff;min-height:42px;white-space:nowrap}
+.dock #library{color:#8affe2}.dock #hub{color:#ffe49a}
+.dock>*:hover,.textLink:hover,.linkButton:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+.studio,.studio *,.personal #live,.personal #modalBody,.personal .gone{overflow-wrap:anywhere}
+.studio input:not([type=file]),.studio textarea,.playURL{display:block;border:1px solid #6776b3;background:#101638;color:white;width:100%;padding:10px;border-radius:10px;font:inherit;font-size:16px;line-height:1.4;margin:5px 0 11px;resize:vertical}
+.studio label{font-size:15px;font-weight:600;display:block}
+.studio .editControls{position:sticky;bottom:-1px;z-index:1;background:#1a204afc;border-top:1px solid #475592;padding:10px 0 14px}
+#modalBody .studio .editControls .row{margin:0}
+#packRows input,#packRows textarea,#packRows summary,#packError{scroll-margin:82px 0}
+#modalBody .studio .linkButton+.linkButton{margin-left:8px}
+.studio input::placeholder,.studio textarea::placeholder{color:#aeb9dd}
+.studio .privacy{font-size:14px;color:#bbd0ff}
+.studio .picker{display:flex;gap:14px;align-items:center;border:1px dashed #8d99ec;background:#282e60;padding:13px;border-radius:12px;margin-bottom:15px;color:#95ffe0;cursor:pointer;white-space:nowrap}
+.picker input{min-width:0;font-size:14px;color:#d7ddff;width:100%;cursor:pointer}
+.picker input::file-selector-button{display:none}
+.studio .demo{margin-top:22px}.studio .demoLine{color:#9deafe}
+#modalBody .studio .linkButton,.textLink{color:var(--mint);font-size:14px;text-underline-offset:4px;min-height:38px;font-weight:600}
+.myPack{margin-top:17px;background:#272e5d;padding:12px 14px;border-radius:14px;border:1px solid #4b5490}
+.packTools{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+#modalBody .packTools button{padding:0;font-size:14px;height:39px}
+#packError{color:#ffb4ba;white-space:pre-wrap;margin:8px 0}
+.studio #packRows summary{padding:3px 0}
+.studio details[open] summary{margin-bottom:11px}
+.playURL{overflow-wrap:anywhere;text-align:center;resize:none}
+#modalBody #copyStatus{margin-top:12px;color:var(--mint)}
+.personal .stage strong{display:block;max-width:min(13vw,10em);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:1.35}
+.personal .tile>span{min-width:0;word-break:break-word}
+.personal .slot{height:var(--room,var(--tile))}
+.personal .gone{font-size:14px}
+@media(max-width:690px){
+  .dock{width:100%;padding:0 12px;justify-content:space-around;gap:6px}
+  .dock>*{font-size:14px;gap:4px}
+  .personal .stage strong{max-width:26vw}
+  .personal .gone{font-size:12px}
+}
+@media(max-width:362px){.dock>*{font-size:13px}.dock{padding:0 6px}.dock>* i{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header>
+    <div class="brand"><span data-art="pad"></span><div>量化游乐场<small>QUANT PLAYGROUND</small></div></div>
+    <div id="modes" role="group" aria-label="选择难度"></div>
+    <nav aria-label="游戏工具">
+      <button class="nav" id="album" aria-label="知识图鉴"><i data-icon="cube"></i><span>图鉴</span><b id="owned"></b></button>
+      <button class="nav" id="book" aria-label="错题本"><i data-icon="book"></i><span>错题本</span><b id="errCount" hidden></b></button>
+      <button class="nav" id="help" aria-label="玩法说明"><i data-icon="help"></i><span>玩法说明</span></button>
+      <button class="nav sound" id="sound"></button>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="deco planet" data-art="planet"></div>
+      <h1><span>量化知识</span><em>消消乐</em></h1>
+      <p>每列各选一张卡片，<strong>凑成一组</strong>即可消除！</p>
+      <div class="deco cat" data-art="cat"></div>
+    </div>
+    <section class="machine" aria-label="消消乐棋盘">
+      <div class="bar">
+        <button id="levels" class="stage" aria-label="选择关卡"><span data-art="flag"></span><span id="lvnum"></span><strong id="lvname"></strong><i data-icon="down"></i></button>
+        <div class="stats">
+          <div title="本关得分"><span data-art="star"></span><b id="score">0</b> <span>得分</span></div>
+          <div title="连续答对"><span data-art="fire"></span><b id="combo">0</b> <span>连击</span></div>
+        </div>
+        <div class="actions">
+          <button class="dark" id="mix" aria-label="洗牌"><i data-icon="shuffle"></i><span>洗牌</span></button>
+          <button class="hint" id="hint" aria-label="获取提示"><span data-art="bulb"></span>提示<b id="hints">2</b></button>
+        </div>
+      </div>
+      <div id="board"></div>
+      <div class="bottom">
+        <div class="progress">
+          <span>消除进度</span><div id="pips"></div><b id="count">0 / 4</b>
+        </div>
+        <button id="review" class="quiet" hidden><i data-icon="book"></i>本关解析</button>
+        <button id="reset" class="quiet"><i data-icon="reset"></i>换一组题</button>
+      </div>
+    </section>
+    <div id="live" aria-live="polite" aria-atomic="true"></div>
+    <div id="storageNote" hidden>浏览器未开放本地存储，本次进度仅在当前页面有效。</div>
+    <div class="dock">
+      <button id="library"><i data-icon="plus"></i>我的题库</button>
+      <button id="share"><i data-icon="share"></i>分享游戏</button>
+      <a id="hub" href="https://bbs.quantclass.cn/thread/97237" rel="noreferrer" data-link="forum"><i data-icon="book"></i>量化知识中枢</a>
+    </div>
+  </main>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <div class="top"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭"><i data-icon="close"></i></button></div>
+    <div id="modalBody"></div>
+  </dialog>
+  <noscript>请在浏览器中启用 JavaScript 后开始游戏。</noscript>
+  <script>
+  const Builtins=[{"title":"量价初探","difficulty":"入门","cards":[{"id":"momentum","name":"价格动量","rule":"过去一段时间的累计涨跌幅","scene":"20个交易日从10元涨到11元","why":"用同一口径的复权价比较起点和终点。20日动量为 11 ÷ 10 − 1，等于 10%。","trap":"先涨 10% 再跌 10%，10 元变成 9.90 元，这段动量为 −1%。"},{"id":"turnover","name":"换手率","rule":"成交股数占流通股本的比例","scene":"流通1亿股，今天成交300万股","why":"这里按流通股本计算。300 万股除以 1 亿股，当天的换手率是 3%。","trap":"同样成交 300 万股，若流通股本只有 5000 万股，换手率就达到 6%。"},{"id":"volatility","name":"波动率","rule":"一段时间内日收益率的标准差","scene":"月涨幅相同，哪只每天更稳？","why":"比较同一段时间内每天的涨跌幅与各自均值的偏离程度。日收益率越集中，日波动率越低。","trap":"每天都跌 1%，日收益率没有变化，波动率为零，账户却在持续亏损。"},{"id":"amplitude","name":"振幅","rule":"日内高低价差除以昨收价","scene":"昨收10元，最低9.8元，最高10.3元","why":"本题用昨收作分母。最高价和最低价相差 0.50 元，除以 10 元，振幅为 5%。","trap":"即使收盘回到昨天的收盘价，盘中走过的高低差仍然计入振幅。"},{"id":"volume","name":"成交量","rule":"统计期间内撮合成功的股数","scene":"上午成交8万股，下午成交2万股","why":"将同一只股票上下午成交的股数相加，得到全天10万股。","trap":"买卖双方各记录一次同一笔成交，不能把双方的数量重复相加。"},{"id":"amount","name":"成交额","rule":"逐笔成交价乘股数后求和","scene":"两笔各100股，单价8元和9元","why":"两笔成交金额为800元和900元，合计1700元。","trap":"直接用最后一笔的9元乘全天200股，会高估100元。"},{"id":"ma","name":"简单移动均线","rule":"最近固定天数收盘价的算术平均","scene":"收盘9、10、11元，求三日均价","why":"同口径收盘价相加再除以3，三日均线为10元。","trap":"即使最后一天成交量特别大，计算简单均线时三天的权重仍相等。"},{"id":"vwap","name":"成交均价","rule":"总成交金额除以总成交股数","scene":"成交9000元共1000股，每股多少","why":"用9000元除以1000股，得到按股数加权的均价9元。","trap":"一股8元、九股10元，均价是9.8元，直接平均两种价格只得9元。"},{"id":"breakout","name":"突破前高","rule":"本次收盘价超过此前窗口最高价","scene":"此前十天最高12元，今收12.3元","why":"先用今天之前的十个交易日确定高点，再看今天的收盘是否高于它。","trap":"盘中冲到12.5元但收盘11.8元，按收盘确认的规则不算突破。"},{"id":"bias","name":"均线乖离率","rule":"收盘价相对移动均价的偏离比例","scene":"五日线20元，今收22元，高出几成","why":"用22除以20再减1，得到正10%的乖离。","trap":"都比均线高2元，若均线是40元，乖离率只有5%。"}]},{"title":"规模估值","difficulty":"入门","cards":[{"id":"market-cap","name":"总市值","rule":"每股价格乘以公司总股本","scene":"股价8元，共发行5亿股","why":"假设公司只有一种股票，5 亿股每股 8 元，总市值就是 40 亿元。","trap":"每股 4 元的公司若有 20 亿股，总市值达 80 亿元，反而比这家公司大。"},{"id":"pe","name":"市盈率","rule":"股价是每股收益的多少倍","scene":"每股18元，过去一年每股赚2元","why":"这里使用过去一年的每股收益。18 元除以 2 元，市盈率为 9 倍。","trap":"一次性出售厂房也能抬高当年利润，市盈率因此变低，主营业务可能没有增长。"},{"id":"pb","name":"市净率","rule":"股价与每股净资产之比","scene":"股价12元，每股账面权益8元","why":"每股账面权益就是这里用的每股净资产。12 元除以 8 元，市净率为 1.5 倍。","trap":"两家公司股价都是 12 元，每股净资产只有 4 元的那家市净率为 3 倍。"},{"id":"dividend-yield","name":"股息率","rule":"每股年度现金分红除以股价","scene":"去年每10股派5元，现价10元","why":"每 10 股派 5 元相当于每股派 0.50 元。用去年的税前现金分红除以现价，股息率为 5%。","trap":"即使分红没变，股价从 10 元跌到 5 元，这个口径的股息率也会升到 10%。"},{"id":"float-cap","name":"流通市值","rule":"股价乘以可流通的股份数量","scene":"每股5元，可流通6亿股共值多少？","why":"只用可流通的6亿股计算，结果为30亿元。","trap":"假设总股本10亿股，用全部股数计算会得到50亿元，那是总市值。"},{"id":"earn-yield","name":"盈利收益率","rule":"每股收益除以当前股价","scene":"股价30元，每股赚3元，占现价几成","why":"3元除以30元为10%，这里用正的年度每股收益。","trap":"盈利收益率为10%并不代表股东当年收到相同比例的现金分红。"},{"id":"payout","name":"股利支付率","rule":"税前现金分红总额占同期利润之比","scene":"赚1亿元，拿出3000万元分给股东","why":"本题把公司同期净利润作为分母，现金分红占30%。","trap":"利润不变且现金分红金额不变时，股价上涨不会改变这个比例。"},{"id":"sales-multiple","name":"市销率","rule":"总市值除以同期营业收入","scene":"公司市值9亿元，去年卖了3亿元","why":"将9亿元除以3亿元，得到市销率3倍。","trap":"公司仍在亏损也会有销售收入，市销率为正并不能证明盈利。"},{"id":"book-value","name":"每股净资产","rule":"归属普通股股东的权益除以股数","scene":"普通股权益6亿，分摊到2亿股","why":"同一时点普通股的账面权益6亿元除以2亿股，每股3元。","trap":"每股账面值3元，不表示股价一定是3元，也不能保证能按3元变现。"},{"id":"value-discount","name":"破净","rule":"股价低于正的每股账面净资产","scene":"每股净资产5元，现价4元，属何状态","why":"股价低于每股净资产，按题设市净率为0.8倍，处于破净状态。","trap":"账面净资产为负会让市净率也为负，不能仅凭数值小于1判为破净。"}]},{"title":"盈利质量","difficulty":"入门","cards":[{"id":"gross-margin","name":"毛利率","rule":"营收减去营业成本，再除以营收","scene":"售价100元，营业成本60元","why":"每卖一件留下 40 元毛利。40 元除以 100 元营业收入，毛利率为 40%。","trap":"每件有 40 元毛利，若光广告费就花了 45 元，最后还可能亏钱。"},{"id":"net-margin","name":"净利率","rule":"净利润占营业收入的比例","scene":"年销5亿元，税后赚4000万元","why":"4000 万元等于 0.4 亿元。用净利润 0.4 亿元除以营收 5 亿元，净利率为 8%。","trap":"营收翻倍而净利润仍是 4000 万元，净利率就从 8% 降到了 4%。"},{"id":"roe","name":"净资产收益率","rule":"净利润除以同期平均股东权益","scene":"平均净资产2亿，年赚3000万","why":"按本题的平均净资产口径，3000 万元除以 2 亿元，净资产收益率为 15%。","trap":"净利润不变，平均股东权益减半，净资产收益率也会翻倍。"},{"id":"cash-conversion","name":"净现比","rule":"经营现金流净额除以净利润","scene":"净赚1亿，经营净现金流6000万","why":"经营活动带来的现金净流入相当于当期净利润的 60%，所以净现比为 0.6。","trap":"今年收回去年的赊销款，净现比可能超过 1，即使今年的销售额没有增长。"},{"id":"profit-sign","name":"亏损收窄","rule":"净利润仍为负但亏损金额变小","scene":"上年亏600万，今年亏100万","why":"两年净利润均为负，亏损额减少500万元，公司仍亏损。","trap":"利润比上年多500万元，并不一定已经扭亏。"},{"id":"turn-profit","name":"扭亏为盈","rule":"净利润从负数转为正数","scene":"去年亏80万元，今年赚20万元","why":"净利润由负转正，今年已盈利。","trap":"今年只亏1元，仍然不能算扭亏为盈。"},{"id":"free-cash","name":"自由现金流","rule":"经营现金流净额减去资本开支","scene":"经营净流入800万，购设备花300万","why":"按本题简化口径，资本开支以支出正数计，自由现金流为500万元。","trap":"设备款若已经记为负数，再直接相减会把流出误当流入。"},{"id":"leverage","name":"资产负债率","rule":"期末负债总额占总资产的比例","scene":"资产共10亿元，欠款合计4亿元","why":"以全部负债为4亿元计算，资产负债率为40%。","trap":"用4亿元负债除以6亿元股东权益算出的是另一个比率。"},{"id":"inventory","name":"存货周转率","rule":"当期营业成本除以平均存货","scene":"年营业成本600万，平均库存100万","why":"按同一成本口径，存货一年周转6次。","trap":"直接用含毛利的销售额除以库存，会改变题设的成本口径。"},{"id":"deducted","name":"扣非净利润","rule":"剔除非经常性损益后的利润","scene":"净赚50万，其中40万来自一次性收益","why":"假设该笔40万元全部为应剔除的税后净收益，扣除后剩10万元。","trap":"若一次性项目为亏损，剔除后利润可能反而更高。"}]},{"title":"交易执行","difficulty":"入门","cards":[{"id":"slippage","name":"滑点","rule":"成交均价相对参考价的偏差","scene":"参考价10元，买入均价10.03元","why":"买入均价比参考价高 0.03 元。买入 1000 股就比预期多花 30 元，未计其他费用。","trap":"若是卖出，同样比参考价高 0.03 元反而有利。判断方向要先看买卖。"},{"id":"fill-rate","name":"成交率","rule":"已成交股数占委托股数的比例","scene":"挂单5000股，买到3000股占几成？","why":"这里按股数计算。成交 3000 股，占委托 5000 股的 60%，还有 2000 股未成交。","trap":"同样买到 3000 股，如果最初只委托了 3000 股，成交率就是 100%。"},{"id":"participation","name":"成交参与率","rule":"自己的成交量除以同期市场成交量","scene":"该股成交10万股，我买2000股","why":"用自己买到的 2000 股，除以该股在同一时段全市场成交的 10 万股，参与率为 2%。","trap":"委托的 2000 股全部成交，成交率是 100%，参与率仍只有 2%。"},{"id":"commission","name":"佣金","rule":"券商按约定收取的交易服务费","scene":"买入10万元，约定费率万分之二","why":"按题设费率，10 万元乘以万分之二，这笔买入的佣金为 20 元。","trap":"即使成交价恰好等于参考价，券商仍可按约定收费。"},{"id":"spread","name":"买卖价差","rule":"最低卖价减去最高买价","scene":"买一9.98元，卖一10.02元","why":"同一时点最优报价之差为0.04元。","trap":"报价差是双方挂单之间的距离，不能据此断言某笔订单实际滑点。"},{"id":"partial","name":"部分成交","rule":"订单只撮合了一部分且仍有余量","scene":"计划买800股，已买500股，余单在排","why":"已成交一部分，剩下的300股仍未成交。","trap":"订单显示已受理时，可能一股也没有成交。"},{"id":"target","name":"目标仓位","rule":"计划持仓市值占账户权益的比例","scene":"账户50万，准备拿10万持有某股","why":"目标仓位为20%，需要根据已有库存计算还要买多少。","trap":"已有8万元持仓时，距离10万元的目标只差2万元。"},{"id":"lot-round","name":"整手取整","rule":"拟买数量向下取为交易单位的倍数","scene":"每手100股，钱只够买260股","why":"在只允许整手买入的假设下，可以买2手共200股。","trap":"把260股四舍五入成300股会超过预算。"},{"id":"cash","name":"可用资金","rule":"当前可以用来新下买单的金额","scene":"现金3万元，已冻结1万元，还能用多少","why":"假设只有这笔冻结，当前还能用2万元。","trap":"持仓市值也计入总权益，但它不是直接可下单的现金。"},{"id":"min-fee","name":"最低佣金","rule":"按比例算出的费用低于约定下限时补足","scene":"费率算出2元，合同约定至少收5元","why":"按题设下限，这笔实际收5元。","trap":"若按比例应付8元，最低5元不代表只收5元。"}]},{"title":"回测指标","difficulty":"入门","cards":[{"id":"drawdown","name":"最大回撤","rule":"净值从前期高点跌落的最大比例","scene":"净值依次为1、1.2、0.9、1.3","why":"最大的一段下跌从 1.2 到 0.9。跌去的 0.3 除以高点 1.2，最大回撤幅度为 25%。","trap":"最后净值创新高，历史上那次 25% 的下跌仍然保留在最大回撤里。"},{"id":"win-rate","name":"胜率","rule":"已平仓交易中盈利的笔数占比","scene":"十笔交易都已结束，七赚三亏","why":"盈利 7 笔，共平仓 10 笔，按交易笔数计算的胜率为 70%。","trap":"七笔各赚 1 元，三笔各亏 5 元，即使胜率有 70%，合计仍亏 8 元。"},{"id":"payoff","name":"盈亏比","rule":"平均每笔盈利与平均亏损额之比","scene":"盈利单均赚300元，亏损单均亏100元","why":"本题用亏损金额的绝对值作分母。300 元除以 100 元，盈亏比为 3。","trap":"一次赚 300 元、四次各亏 100 元，盈亏比仍是 3，合计却亏了 100 元。"},{"id":"excess","name":"超额收益","rule":"策略收益率减去同期基准收益率","scene":"组合本月跌2%，同期指数跌5%","why":"用这只指数作为基准，−2% 减去 −5%，组合当月跑赢基准 3 个百分点。","trap":"组合涨 5%，同期基准涨 8%，账户赚了钱，却落后基准 3 个百分点。"},{"id":"nav","name":"单位净值","rule":"扣除负债后的总资产除以总份额","scene":"净资产120万元，分成100万份","why":"每份价值1.20元，需使用同一时点的资产和份额。","trap":"份额翻倍、每份价值减半，账户总价值可以保持不变。"},{"id":"period-return","name":"区间收益率","rule":"期末净值除以期初净值再减一","scene":"净值从1.2到1.5，期间赚了百分之几","why":"假设没有分红和外部资金流，1.5除以1.2再减1，结果25%。","trap":"净值多0.3并不总是上涨30%，还要看起点。"},{"id":"profit-factor","name":"总盈利亏损比","rule":"所有盈利总额除以总亏损绝对值","scene":"全年合计赚6000元，合计亏2000元","why":"按各笔已结算结果汇总后相除，得到3倍。","trap":"若只算单笔平均数的比，盈利和亏损笔数的差异就被忽略了。"},{"id":"loss-streak","name":"最长连亏","rule":"连续亏损的最大交易笔数","scene":"依次亏亏赚亏亏亏，最难熬几笔","why":"盈利把两段亏损隔开，最长的连续亏损为3笔。","trap":"总共亏了5笔，但没有连续亏5笔。"},{"id":"avg-hold","name":"平均持有期","rule":"每笔已结束交易的持有天数均值","scene":"三笔分别持仓2天、4天、9天","why":"三笔合计15个交易日，按笔数平均为5天。","trap":"最久的那笔资金再大，本题按笔数平均时权重仍然只有三分之一。"},{"id":"net-return","name":"费后收益率","rule":"毛收益扣除全部交易费用后除以本金","scene":"本金1万，毛赚500元，费用100元","why":"按单期、没有出入金计算，净赚400元，收益率4%。","trap":"毛赚50元但成本100元，净结果仍然亏损。"}]},{"title":"研究偏差","difficulty":"入门","cards":[{"id":"lookahead","name":"前视偏差","rule":"决策时用了当时还不知道的信息","scene":"早盘按当晚才公布的年报选股","why":"早盘无法读取当晚才公开的年报。回测要按每份数据实际可得的时间安排信号。","trap":"年报写着截至 12 月 31 日，也可能到次年 4 月才披露。"},{"id":"survivorship","name":"幸存者偏差","rule":"历史样本漏掉了中途退出的对象","scene":"统计老股表现，删掉后来退市的","why":"后来退市的股票也曾经可以买到。重建十年前的股票池时，要按当时的名单和交易状态筛选。","trap":"即使保留所有现存股票的完整行情，也补不回那些已经退市的股票。"},{"id":"overfit","name":"过拟合","rule":"把样本中的偶然波动当作规律","scene":"给历史上每次偶然下跌都设例外","why":"逐条记住历史噪声可以让旧曲线更漂亮。先锁定规则，再用未参与调整的数据检查能否重现。","trap":"一条只有一个参数的规则，反复在同一段历史上调数百次，也可能过拟合。"},{"id":"selection","name":"选择性报告","rule":"公开结论时只展示有利的结果","scene":"试了十次，只发布成功的两次","why":"读者只看见两次成功，容易高估结果的稳定性。报告时还要交代其余八次试验的结果。","trap":"即使展示的两次结果都完全真实，隐去八次失败也会误导读者。"},{"id":"period-mismatch","name":"区间错配","rule":"用不同起止日期的业绩做比较","scene":"组合报全年收益，指数只看上半年","why":"先对齐两个序列的起止日期，再比较同一段行情下的表现。","trap":"即使都标了同一个年份，覆盖的交易日仍可能相差半年。"},{"id":"benchmark","name":"基准错配","rule":"用风格不对应的参照来判断选股水平","scene":"只选微盘股，却只和大盘股指数比","why":"评价选股增量时，可以增加规模相近的可投股票组作为参照。","trap":"小盘风格普涨时，跑赢大盘指数也可能只是规模暴露不同。"},{"id":"cost-omission","name":"漏计成本","rule":"把未扣手续费的结果当作净收益","scene":"每月交易上百笔，费用栏始终为空","why":"检查成交明细、收费约定和扣费流水，不把空白直接当作零费用。","trap":"两套策略毛收益相同，交易成本不同，费后表现就可能不同。"},{"id":"sparse","name":"样本过少","rule":"只凭寥寥几次观察就下稳定结论","scene":"仅有两笔交易，全赚便断言必赢","why":"两笔观察不足以覆盖不同市场环境，胜率估计很不稳定。","trap":"再出现一笔亏损，胜率就从100%降到约67%。"},{"id":"correlate","name":"因果误判","rule":"从两件事一起出现推断谁导致谁","scene":"见放量常伴上涨，便断言量大必涨","why":"同步变化只能说明有关联，仍要排查共同驱动和反向关系。","trap":"同一条消息可能同时引发价格变化和成交放大。"},{"id":"duplicates","name":"重复计数","rule":"把同一条观察当成多份独立证据","scene":"三份报告沿用同一张回测表","why":"先按数据和实验来源去重。同一结果被引用三次仍只有一次实验。","trap":"换标题重新发布不会多出一份独立样本。"}]},{"title":"竞价委托","difficulty":"进阶","cards":[{"id":"m-indicative-price","name":"虚拟撮合价","rule":"按当前申报试算的统一成交价格","scene":"竞价未结束，屏上试算每股8元","why":"竞价还在进行时，按照当前订单试算一个价格。新的有效申报可能使试算结果改变。","trap":"屏幕刚才显示 8 元，最终开盘仍可能是 8.10 元。"},{"id":"m-matched-volume","name":"虚拟匹配量","rule":"按当前撮合价可配成的股数","scene":"买方7千股，卖方5千股，能配几股？","why":"在同一试算价格上，双方能配成的量取较小值，这一帧能配成 5000 股。","trap":"同一批交易有买有卖，把两边各 5000 股相加会算成两倍。"},{"id":"m-imbalance","name":"未匹配量","rule":"试撮合后多出的一侧申报股数","scene":"配完后买方还剩800股等卖家","why":"在指定的试算价上，买方多出 800 股，记录方向为买方、数量为 800 股。","trap":"买方多出 800 股，下一帧恰好增加 800 股可配卖单，余量就可能归零。"},{"id":"m-snapshot-delta","name":"快照净变化","rule":"同一字段后一次读数减前一次","scene":"同一栏从6万股变8万股，净增多少？","why":"先核对时点和单位，再用后值减前值。这里净增加 2 万股。","trap":"先增 3 万股再减 1 万股，净变化也是 2 万股，无法反推每笔委托。"},{"id":"m-limit-price","name":"买入限价","rule":"委托人愿意支付的最高单价","scene":"报价10.08元，超过一分钱就不买","why":"限价给买价划定上界。委托可以按更低的价格成交，也可能没有成交。","trap":"限价 10.08 元，若以 10 元成交，成交价就比限价低了 8 分钱。"},{"id":"m-order-ack","name":"受理回报","rule":"确认委托已被接收的消息","scene":"系统已接单并返回编号，尚未撮合","why":"这条回报只确认委托进入受理流程。要核对成交股数，还得看后续记录。","trap":"同一订单有受理编号，最后也可能一股都没买到。"},{"id":"m-trade-report","name":"成交回报","rule":"逐笔记录实际成交价与数量","scene":"查哪条明细能证实9元已买到200股","why":"核对成交明细里的方向、单价和数量。该笔买入的成交金额是 1800 元。","trap":"委托买 500 股只成交 200 股，不能按 500 股计算买入金额。"},{"id":"m-cancel-confirm","name":"撤单确认","rule":"确认某笔在途委托已撤回","scene":"交易系统回复剩余300股已撤销","why":"收到成功回报后，才能把确认撤销的股数从在途委托中扣掉。","trap":"刚发撤单请求时又成交 100 股，实际撤回量就可能少 100 股。"},{"id":"m-open-gap","name":"开盘涨幅","rule":"开盘价相对前收盘价的变化率","scene":"昨收8元，今开8.4元，高开多少？","why":"不涉及除权除息时，8.4 元除以 8 元再减 1，今早高开 5%。","trap":"即使当日收盘跌回 8 元，开盘时高开的 5% 仍然成立。"},{"id":"m-notional","name":"委托金额","rule":"申报价格乘以申报股数","scene":"12元挂单500股，整单报了多少钱？","why":"按挂单价计算，12 元乘以 500 股，委托金额为 6000 元，不含费用。","trap":"若只成交一半，即使单价没变，成交金额也只有 3000 元。"}]},{"title":"财报时钟","difficulty":"进阶","cards":[{"id":"m-quarter-only","name":"单季利润","rule":"相邻两份年内累计盈利作差","scene":"上半年赚9亿，首季4亿，求次季","why":"同一年、同一会计口径下，用半年累计利润减一季度利润，得到二季度的 5 亿元。","trap":"将半年报的 9 亿元直接当成二季度利润，就把一季度的 4 亿元也算了进去。"},{"id":"m-ttm","name":"滚动年营收","rule":"最近四个单季的营业收入之和","scene":"跨年四季卖2、3、4、5亿，求和","why":"连续四个单季相加，滚动一年营业收入是 14 亿元，可以跨越两个会计年度。","trap":"若把一季报、半年报、三季报和年报的累计营收直接相加，会重复计算。"},{"id":"m-yoy","name":"同比增速","rule":"相对上年同一时期的变化率","scene":"去年三季度赚4亿，今年同期赚5亿","why":"以去年同一季度的 4 亿元为基数，增加 1 亿元，同比增长 25%。","trap":"若用今年二季度作基数，算到的是环比，不能直接替代同比。"},{"id":"m-qoq","name":"季度环比","rule":"单季数值相对上一季的变化率","scene":"二季度卖6亿，紧接着三季度卖9亿","why":"以上一季度的 6 亿元为基数，增加 3 亿元，本季度环比增长 50%。","trap":"一季度的上一季是上年四季度，不能拿上年一季度来算环比。"},{"id":"m-period-end","name":"报告期末","rule":"报表所反映的会计期间截止日","scene":"半年报8月发，账算到6月哪天？","why":"按自然年编报时，半年报覆盖上半年，报告期末是 6 月 30 日。","trap":"6 月底已结账，外部研究者也可能到 8 月才读到报表。"},{"id":"m-disclosure-date","name":"实际披露日","rule":"文件第一次正式对外公开的日期","scene":"原约20日，查18日晚首发的记录","why":"以正式发布记录为准。这里首次公开发生在 18 日，原来的计划可以另存一列。","trap":"18 日晚间公开的文件不能用于 18 日早盘决策。"},{"id":"m-reservation","name":"预约披露日","rule":"公司事先安排的报告发布时间","scene":"月初公告称计划本月25日发年报","why":"计划日期可以帮助安排跟踪，是否已经发布要另查正式披露记录。","trap":"公司可能推迟到 28 日才公开，25 日当天不一定有报告可读。"},{"id":"m-completed-bar","name":"完整分钟线","rule":"等本分钟结束才能确定的汇总行情","scene":"刚到10点，能知这一分钟总量吗？","why":"按起始时刻标记，10:00 这一分钟要到 10:01 结束后才能算出完整成交量。","trap":"前 30 秒没有成交，后 30 秒仍可能出现大单。"},{"id":"m-restatement","name":"财报更正","rule":"后续公告修订已发布的报表数据","scene":"五月把四月已报利润从8亿改为7亿","why":"核对修订公告及生效时间。研究四月当时的判断，应保留原来可见的 8 亿元。","trap":"若覆盖旧版，四月一次读入的利润就会被误写成当时还未知的 7 亿元。"},{"id":"m-profit-surprise","name":"盈利预期差","rule":"实际盈利减去公告前的预测值","scene":"原估赚3亿，公布后发现赚了4亿","why":"比较同一报告期的实际值与事先留存的预测。4 亿元减去 3 亿元，超出预期 1 亿元。","trap":"去年赚了 5 亿元，今年赚 4 亿元，利润同比下降也可能好于预期。"}]},{"title":"截面打分","difficulty":"进阶","cards":[{"id":"m-cross-section","name":"截面排序","rule":"同一时点把多只股票按值排队","scene":"今天甲9分乙7分，从高往低排","why":"先规定分数从高到低，同一天的甲排在乙前面。排名取决于一起参评的股票。","trap":"昨天甲也得 9 分，若有十只股票更高，甲昨天最多只能排第十一。"},{"id":"m-time-rank","name":"时序排名","rule":"将个股当前值与自身历史比较","scene":"甲今天的得分在近20天排第几？","why":"同一只股票取连续 20 个交易日的得分，比较今天在这 20 个观测值里的位置。","trap":"甲创下自己的新高，今天仍可能落后于绝大多数同行。"},{"id":"m-tied-rank","name":"平均并列名次","rule":"同分者平分所占名次的序号之和","scene":"同分占第2和第3位，名次怎么平分？","why":"按平均名次法，两者都记作 (2 + 3) ÷ 2，即 2.5 名。","trap":"若系统按股票代码强行分出先后，就会得到一个第 2 名和一个第 3 名。"},{"id":"m-clip","name":"缩尾处理","rule":"把越界数值压到指定上下界","scene":"上界设为10，原值80保留但改为10","why":"上限以外的值统一改成上限，低于下限的值同理。样本仍保留在数据中。","trap":"直接删除 80 这行会改变样本数量，和把它改成 10 的结果不同。"},{"id":"m-zscore","name":"标准分","rule":"原值减均值，再除以标准差","scene":"均值10，标准差2，14高几个标准差？","why":"14 比均值 10 多 4，除以标准差 2 后得到 2 个标准差。","trap":"若当天所有样本都一样，标准差为零，不能直接套用除法。"},{"id":"m-demean-industry","name":"行业去均值","rule":"每只股票的值减去本行业均值","scene":"汽车股8分，同行均值5分，求差","why":"以同行为参照，8 减去 5，得到 3 分。各行业按自己的均值计算。","trap":"若全市场均值是 6 分，用它算出的 2 分衡量的是另一个参照。"},{"id":"m-residual-size","name":"市值回归残差","rule":"原始因子减去市值模型拟合值","scene":"按规模模型应得7分，实际得9分","why":"将因子的实际值 9 减去规模模型给出的 7，未由这个模型解释的部分为 2。","trap":"即使全市场残差与规模的线性相关接近零，选出的前十只仍可能偏小盘。"},{"id":"m-weighted-score","name":"加权合成","rule":"各项分数分别乘权重再求和","scene":"质量80分占六成，估值60分占四成","why":"将 80 乘 0.6，再加上 60 乘 0.4，综合得分是 72。","trap":"把两个原始分数直接平均就成了 70 分，两项权重悄悄变得相同。"},{"id":"m-intersection","name":"分组交集","rule":"同时落入两个独立划分的档位","scene":"甲榜有A和B，乙榜有B和C，找重合股","why":"先在同一股票池分别分组，再找双方都包含的股票。这里交集只有 B。","trap":"若把两个榜单合并去重，会得到 A、B、C 三只，回答的是并集问题。"},{"id":"m-impute-median","name":"中位数填补","rule":"用有效观测的中间值代替缺失项","scene":"已知2、4、30，空格填中间数","why":"把有效值从小到大排好，位于中间的是 4，所以这一项用 4 填补。","trap":"若把缺失直接填为 0，该股可能被误排为全组最低。"}]},{"title":"调仓约束","difficulty":"进阶","cards":[{"id":"m-interval","name":"调仓周期","rule":"相邻两次定期换仓之间的间隔","scene":"第1、6、11天换股，隔几天一次？","why":"用相邻两个调仓日的交易日序号相减，6 减 1 和 11 减 6 都是 5。","trap":"遇到休市，间隔五个交易日可能跨过超过七个自然日。"},{"id":"m-offset","name":"调仓偏移","rule":"保持换仓间隔，平移整套日期","scene":"仍隔五天，把首日推迟两天","why":"换仓间隔仍为五个交易日，起点晚两个交易日，此后各次换仓也随之平移。","trap":"改成每三个交易日换股，会连后续间隔一起改变。"},{"id":"m-stagger","name":"分批建仓","rule":"把资金拆成几份，分期入场","scene":"计划买12万元，分三天等额进场","why":"目标资金分成三份，每天计划投入 4 万元。每一批的实际成交要单独核对。","trap":"首日若只买成 3 万元，后两天各买 4 万元，累计就只有 11 万元。"},{"id":"m-net-order","name":"净买入量","rule":"同股买入需求扣除卖出需求","scene":"两组对同一股一买900股一卖400股","why":"假设允许账户内部合并同股指令，买入需求多出 500 股，对外只需净买入 500 股。","trap":"若分开下单且都成交，双边合计交易 1300 股，但持股只净增 500 股。"},{"id":"m-sellable","name":"可卖余额","rule":"持仓中当前允许卖出的股数","scene":"持有800股，冻结300股，能卖几股？","why":"假设除冻结部分外均可出售，现有 800 股扣掉 300 股，还能卖 500 股。","trap":"账户显示持有 800 股，也不能把被冻结的 300 股再挂出去。"},{"id":"m-drift","name":"权重漂移","rule":"未交易时因价格变化偏离原配比","scene":"两股各1万，一只翻倍后占比多少？","why":"不买不卖且账户只有两股，涨后市值分别为 2 万元和 1 万元，前者占约 66.7%。","trap":"若两股同时翻倍，虽然账户变大，权重仍各占一半。"},{"id":"m-volume-cap","name":"成交量上限","rule":"按约定的市场占比限制成交股数","scene":"成交6万股，限占5%，最多买几股？","why":"假设回测按这段市场成交量的 5% 限量，可计入的买入上限是 3000 股。","trap":"即使上限为 3000 股，若符合限价的卖单只有 800 股，也未必买得满。"},{"id":"m-slot","name":"持股名额","rule":"按仍有持仓的不同代码计数","scene":"限五只已满，一只剩1股能换新吗？","why":"假设原有五只，且有余额的代码都占名额。剩余 1 股仍占一席，尚不能新增。","trap":"同一代码分三批买入，按代码去重后仍然只占一个名额。"},{"id":"m-buffer","name":"持仓缓冲","rule":"已有持仓可用更宽的留存标准","scene":"新买只取前五，老仓第八仍能留","why":"例如新买只选前五，已有仓位排在前十就保留。排第八的老仓符合保留条件。","trap":"第八名如果从未买入，就不能套用老仓的留存条件。"},{"id":"m-outstanding","name":"待申报卖量","rule":"卖出计划扣掉已成交和在途委托","scene":"卖千股已成400，挂300，还报多少？","why":"假设没有其他挂单，1000 减掉已卖的 400 和仍在途的 300，剩下 300 股待申报。","trap":"忽略挂着的 300 股再报 600 股，若都成交就会超过原计划。"}]},{"title":"风险收益","difficulty":"进阶","cards":[{"id":"m-compound","name":"复利累乘","rule":"各期本金增长倍数连乘后减一","scene":"先赚20%再亏10%，合计赚多少？","why":"初始 100 元先变成 120 元，再跌去 12 元，期末 108 元，两期合计收益为 8%。","trap":"直接用 20% 减 10% 会得到 10%，忽略了第二期的本金已发生变化。"},{"id":"m-geometric","name":"几何年化收益","rule":"能复现期末净值的等效年复利率","scene":"两年100元变121元，年复利几成？","why":"假设没有出入金，每年增长 10%，第一年到 110 元，第二年到 121 元。","trap":"把两年总涨幅 21% 平分成每年 10.5%，按复利算会超过 121 元。"},{"id":"m-recover","name":"回本涨幅","rule":"从当前净值回到原高点所需的涨幅","scene":"净值从1跌到0.8，涨多少能回本？","why":"从 0.8 回到 1 要补 0.2。以现在的 0.8 为分母，需要上涨 25%。","trap":"跌去 20% 后立刻涨 20%，净值只回到 0.96。"},{"id":"m-underwater","name":"水下天数","rule":"收盘净值连续低于前高的交易日数","scene":"净值10、9、8、10，低于前高几天？","why":"本题只数严格低于旧高的交易日。9 和 8 各占一天，重新回到 10 的当天不计。","trap":"若是 10、9、9、9、10，跌得更浅，却在水下待了三天。"},{"id":"m-tracking-error","name":"跟踪误差","rule":"各期策略与基准收益之差的标准差","scene":"每天领先指数1个百分点，差值稳吗？","why":"每天都领先指数 1 个百分点，收益差的标准差是零，跟踪误差为零。","trap":"每天固定跑输 1 个百分点，跟踪误差也能为零。"},{"id":"m-sharpe","name":"夏普比率","rule":"平均收益扣除无风险利率再除以波动率","scene":"无风险为0，月均赚2%，月波动4%","why":"按月计算且不年化，2% 除以 4%，月度夏普比率为 0.5。","trap":"若无风险月收益改成 1% 而其他条件不变，夏普比率就降到 0.25。"},{"id":"m-calmar","name":"卡玛比率","rule":"年化复合收益率除以最大回撤幅度","scene":"年化12%，最深跌幅6%，求二者倍数","why":"用同一段历史的两个指标，最大回撤取正的幅度，12% 除以 6% 得到 2。","trap":"若最大回撤为零，就不能把分母当成 1% 来计算。"},{"id":"m-correlation","name":"收益相关系数","rule":"衡量两串收益的线性同步程度","scene":"甲涨跌幅总是乙的两倍，同步性多高？","why":"若乙每天的收益并非恒定，甲的收益总是乙的两倍，两者的皮尔逊相关系数为 1。","trap":"甲若总是乙的相反数，相关系数是 −1，两者的波动率却相同。"},{"id":"m-downside","name":"下行偏差","rule":"未达标差额的平方按全期平均再开方","scene":"目标为零，只计亏损，盈利记零","why":"这里按全部天数平均。两天分别赚 3% 和亏 1%，代入的是 0 和 −1%，下行偏差约 0.71%。","trap":"若两天都赚钱，以零为目标的下行偏差为零，但日收益仍可能有波动。"},{"id":"m-market-beta","name":"市场贝塔","rule":"策略收益对市场收益的回归斜率","scene":"市场收益增1点，策略拟合值增1.5点","why":"市场收益提高 1 个百分点，拟合出的策略收益提高 1.5 个百分点，市场贝塔是 1.5。","trap":"两条策略与市场的相关系数都为 1，回归斜率仍可能一条是 0.5，另一条是 1.5。"}]},{"title":"风格轮动","difficulty":"进阶","cards":[{"id":"m-advancing","name":"上涨家数占比","rule":"收涨只数除以全部有效股票数","scene":"十只股六涨三跌一平，涨的占几成？","why":"这里把平盘股也计入分母，10 只里有 6 只收涨，上涨家数占比是 60%。","trap":"若只数有涨跌的九只，算出的 6 除以 9 就换了统计口径。"},{"id":"m-advance-decline","name":"涨跌家数差","rule":"上涨只数减去下跌只数","scene":"60只涨30只跌，涨的多几只？","why":"60 减去 30 得到 30，表示当日上涨股票多出 30 只。","trap":"若有 600 只涨、300 只跌，虽然比例相同，家数差却是 300。"},{"id":"m-above-average","name":"均线上方占比","rule":"收盘高于各自均线的股票比例","scene":"20只中有15只站上各自月均线","why":"分母取有有效月均线的 20 只股票，其中 15 只收盘在均线上方，占 75%。","trap":"一只股票今天下跌，收盘价仍可能高于它自己的月均线。"},{"id":"m-sector-count","name":"上涨行业数","rule":"以行业指数为单位统计收涨数量","scene":"银行、钢铁领涨，食品跌，几类涨？","why":"统计单位是行业。三个行业指数里有两个收涨，上涨行业数是 2。","trap":"银行板块就算有二十只股票上涨，在行业数里也只算一个行业。"},{"id":"m-down-cap","name":"下跌股市值占比","rule":"下跌股的市值总和除以全体市值","scene":"跌股共值3万亿，全部共10万亿","why":"按同一时点的市值计算，3 万亿元除以 10 万亿元，下跌股票占总市值的 30%。","trap":"即使只有一只股票下跌，只要它市值够大，这个比例也可能达到 30%。"},{"id":"m-equal-return","name":"等权收益","rule":"每只股票分到同样的起始资金","scene":"各投1万，一涨6%一跌2%，合计呢？","why":"第一只赚 600 元，第二只亏 200 元，合计赚 400 元，占初始 2 万元的 2%。","trap":"若上涨那只只分到四分之一资金，收益就会降到零。"},{"id":"m-cap-return","name":"市值加权收益","rule":"用期初市值比例分配各股权重","scene":"按市值3比1分配，两股涨4%和0%","why":"第一只权重为 75%，第二只占 25%。用各自权重乘以涨幅再相加，得到 3%。","trap":"若给两只股票各一半权重，结果就成了 2%。"},{"id":"m-size-spread","name":"大小盘强弱差","rule":"用小盘组收益率减去大盘组收益率","scene":"小盘跌1%大盘跌4%，小盘领先多少？","why":"小盘组收益率为 −1%，减去大盘组的 −4%，小盘组领先 3 个百分点。","trap":"小盘相对领先，持有小盘组合的人仍可能亏钱。"},{"id":"m-leaders","name":"领涨行业更替","rule":"统计本期前列中新增的行业数","scene":"前二从煤炭、银行变为银行、汽车","why":"固定比较前两名，汽车新进入榜单，银行仍在，新增一个行业。","trap":"若煤炭和银行只交换第一、第二名，名单里没有新增行业。"},{"id":"m-new-high","name":"新高家数","rule":"突破此前一段窗口最高价的个股数","scene":"几只股票收盘突破前20日最高价？","why":"统一比较复权口径，逐股用今天的收盘价与此前 20 个交易日的最高价比较，再数突破的股票。","trap":"若将今天的最高价也纳入比较，今天的收盘价就无法严格超过窗口最高价。"}]},{"title":"因子稳定性","difficulty":"高手","cards":[{"id":"p-linear-ic","name":"线性IC","rule":"因子原值与未来收益的线性相关","scene":"榜首涨幅放大十倍，考察对相关的影响","why":"计算截面皮尔逊相关时，涨幅有多大也会影响结果。一只极端股可能改变整体相关程度。","trap":"若只对名次求相关，榜首涨得再多也不会改变排序。"},{"id":"p-rank-ic","name":"秩IC","rule":"比较因子名次和未来收益名次","scene":"四股打分递增，次日涨幅恰好倒序","why":"两列排名完全相反且没有并列，斯皮尔曼相关系数为 −1。","trap":"涨幅依次为 1%、2%、3%、80% 时，排名完全同向，原值却不在一条直线上。"},{"id":"p-icir","name":"ICIR","rule":"各期IC均值除以其标准差","scene":"平均IC同为0.04，除以各自波动来比","why":"本题按未年化口径。若均值同为 0.04，标准差分别为 0.08 和 0.16，比值分别为 0.5 和 0.25。","trap":"IC 恒为 0.04 时标准差为零，不能把这个比值记成 1。"},{"id":"p-positive-ic","name":"IC正值占比","rule":"统计截面相关大于零的期数占比","scene":"五期相关值四正一负，只数正号","why":"五期都有效，其中四期为正，正值占比为 80%。若有零值，也占一个有效期。","trap":"四次 0.01 加一次 −0.10，正值多，均值仍为负。"},{"id":"p-monotonicity","name":"分组单调性","rule":"逐档检查收益能否保持同一方向","scene":"从低分到高分，四档涨1%、4%、2%、6%","why":"第二档到第三档从 4% 降到 2%，这条分组曲线没有逐档递增。","trap":"最高档涨幅领先最低档，也可能有中间两档倒挂。"},{"id":"p-spread","name":"头尾收益差","rule":"最高分组收益减最低分组收益","scene":"两端分别涨7%和2%，只算相差多少","why":"按高分组减低分组，收益差为 5 个百分点。中间各组不参与这一步。","trap":"若全市场都涨 10%，两端也各涨 10%，组间收益差为零。"},{"id":"p-decay","name":"预测期衰减","rule":"固定信号与起点，改变收益终点","scene":"同批信号分别预测未来1、5、20日","why":"使用相同信号日和共同可用的股票，比较不同预测期限的 IC，观察排序信息随期限如何变化。","trap":"把入场推迟五天再持有一天，衡量的是延迟入场后的表现。"},{"id":"p-persistence","name":"因子自相关","rule":"比较同一信号前后两期的截面值","scene":"同一批股票，比较今昨两天的评分","why":"按股票对齐两期因子值后求相关，可以观察分值是否延续。这里不需要未来收益。","trap":"分值一个月没变，也可能与下一周涨跌毫无关系。"},{"id":"p-coverage","name":"因子覆盖率","rule":"有效因子值数量占目标股票池比例","scene":"入池400只，仅320只拿到有效评分","why":"有效打分的股票有 320 只，按原池 400 只计算，覆盖率为 80%。","trap":"先删除没分数的股票再统计，覆盖率会看似一直是 100%。"},{"id":"p-slices","name":"分段检验","rule":"拆开不同市场阶段复核同一指标","scene":"整体IC为正，想查是否仅牛市贡献","why":"预先约定划分市场阶段的规则，分别报告每段的 IC 均值、期数及波动，检查结果是否集中。","trap":"事后只挑相关最强的三个月，无法说明其余月份是否稳定。"}]},{"title":"组合归因","difficulty":"高手","cards":[{"id":"p-allocation","name":"行业配置效应","rule":"行业权重差乘该行业基准收益","scene":"银行多配10个百分点，行业指数涨3%","why":"按单期 BHB 三项分解，超配 10% 乘行业基准收益 3%，该行业配置贡献为 0.3 个百分点。","trap":"行业指数涨得再多，若持有权重与基准相同，这项贡献仍为零。"},{"id":"p-security-selection","name":"行业内选股","rule":"用基准行业权重乘行业内收益差","scene":"基准内占20%，行业内跑赢2个百分点","why":"按单期 BHB 三项分解，使用基准权重 20% 乘以行业内收益差 2 个百分点，选股贡献为 0.4 个百分点。","trap":"用组合实际行业权重乘收益差，会把交互效应也算进来。"},{"id":"p-brinson-cross","name":"配置选股交互","rule":"行业权重差与行业内收益差相乘","scene":"多配5个百分点，同业多赚4个百分点","why":"按单期 BHB 三项分解，两项偏差相乘，5% × 4% 给出 0.2 个百分点的交互贡献。","trap":"即使组合在行业内选股跑赢，行业权重与基准一样时，交互项也为零。"},{"id":"p-overlap","name":"名单交并比","rule":"共同持股数除以持股并集大小","scene":"甲乙各持四只，重合两只，按只数算","why":"去重后共六只，交集有两只，交并比为 2 ÷ 6，约 33.3%。","trap":"两份名单完全一样，即使重仓方向相反，按只数算的交并比仍为 100%。"},{"id":"p-overlap-weight","name":"权重重合度","rule":"逐股取两组合权重较小值再加总","scene":"两股仓位一边九一，另一边一九","why":"第一只重合 10%，第二只重合 10%，两组纯多头组合只有 20% 的资金权重相同。","trap":"两边都持有同样两只股票，并不意味着每只都买了同样多。"},{"id":"p-look-through","name":"穿透权重","rule":"将各子组合资金比例乘内部权重相加","scene":"两策略六四分，都拿一成买同一股","why":"在总账户中，这只股票占 60% × 10% + 40% × 10% = 10%。","trap":"把两张子账户报表里的 10% 直接相加，会把总账户占比算成 20%。"},{"id":"p-cash-drag","name":"现金拖累","rule":"比较留现金与等额投基准的收益差","scene":"两成资金闲置无息，同期指数涨5%","why":"把闲置两成资金与投资指数相比，账户当期少赚 20% × 5% = 1 个百分点。","trap":"若基准跌 5%，同样的无息现金反而令账户相对多出 1 个百分点。"},{"id":"p-top-weight","name":"前五大集中度","rule":"加总持仓中权重最大的五只股票占比","scene":"头五只各占12%，其余十只均分余仓","why":"前五大股票合计占账户的 5 × 12% = 60%。另外十只各占 4%，不计入前五大。","trap":"同样持有十五只股票，如果全部等额，前五大合计只占三分之一。"},{"id":"p-residual-exposure","name":"残余暴露","rule":"消除线性影响后再核对入选股特征","scene":"全池评分与市值不相关，前十仍偏小","why":"全池线性相关接近零，排名靠前的子集仍可能偏向小市值，需检查实际持仓分布。","trap":"大小两端都高分时，总体线性相关可以很低，组合却集中在两端。"},{"id":"p-return-contribution","name":"个股收益贡献","rule":"无交易时用期初权重乘个股收益","scene":"某股期初占5%，期间上涨20%未买卖","why":"忽略其他收支，5% × 20% = 1%，该股贡献账户收益 1 个百分点。","trap":"涨完才买到的股票，即使收盘占比达 5%，此前的涨幅也不属于账户。"}]},{"title":"容量与退出","difficulty":"高手","cards":[{"id":"p-liquidation-days","name":"单股清仓天数","rule":"持股数除以日卖出上限后向上取整","scene":"持股2.5万，每天可卖1万，最快几天？","why":"前两天最多卖 2 万股，余下 5 千股仍需要第三个交易日。假定每天都能按上限成交。","trap":"2.5 天是按连续时间折算的负担，按交易日计仍要占用第三天。"},{"id":"p-portfolio-bottleneck","name":"组合退出瓶颈","rule":"并行卖出时看最慢清完的持仓","scene":"三股能同时开卖，各需1、3、6日","why":"三只股票可以同时卖且没有共享限制，最后一只第六天清完，组合就需要六天。","trap":"若三只股票共享每日总卖额上限，单看最慢个股可能低估所需天数。"},{"id":"p-capacity-limit","name":"本金上限","rule":"用个股可承接金额除以目标权重","scene":"某股最多买8万元，须占组合4%","why":"仅考虑这条约束，组合本金上限为 8 万元 ÷ 4% = 200 万元。","trap":"另一只股票若只能承接 3 万元又必须占 3%，组合上限会降至 100 万元。"},{"id":"p-exit-success","name":"按期清仓率","rule":"在完整观察期内全部卖完的次数占比","scene":"80次演习中有12次到期仍有余股","why":"把每次演习作为一次观察，完整清仓 68 次，按期清仓率为 85%。","trap":"只剩一股也算未清完，卖出了 99% 的数量不等于整次演习成功。"},{"id":"p-residual-value","name":"滞留市值占比","rule":"按起始价估算余股占原持仓的比例","scene":"原仓值50万，余股按起始价算值4万","why":"按相同价格衡量数量，4 万元除以 50 万元，期末还有 8% 的原持仓未退出。","trap":"即使剩余一半股票代码，若它们本来都是轻仓，滞留金额也可能很少。"},{"id":"p-common-limit","name":"共用成交额度","rule":"同一证券的多路卖单合并检查日限额","scene":"两策略各卖6千股，全账户当日限1万股","why":"同一只股票的两路卖单合计 1.2 万股。按整户限额计算，至少有 2 千股当日无法卖出。","trap":"分别检查每个子账户，两笔都少于 1 万股，仍可能在汇总后超额。"},{"id":"p-cash-recovery","name":"回款缺口","rule":"预期可用现金减实际可用现金","scene":"换仓预算要回笼8万元，实际仅到5万","why":"按约定的换仓时点，资金还差 3 万元。未卖出的市值不能直接当作新买单现金。","trap":"卖出成交额达到预算，扣掉费用或尚未到账后仍可能有缺口。"},{"id":"p-volume-shock","name":"缩量压力测试","rule":"按比例调低市场成交量再模拟退出","scene":"把每天的市场总成交量压到三成","why":"固定参与比例和持仓，重新计算缩量后的逐日可卖额，再检查哪些仓位拖到期限之后。","trap":"只把账户本金缩到三成会减轻卖出压力，与市场缩量的方向相反。"},{"id":"p-tail-days","name":"退出天数分位","rule":"按退出耗时排序，查高分位用时","scene":"百次均卖清，几天可覆盖95次？","why":"这里按最近秩定义。把 100 次完整退出天数从小到大排列，读取第 95 个值。","trap":"即使前 94 次一天就卖完，第 95 次仍可能耗时两周。"},{"id":"p-right-censor","name":"退出右删失","rule":"观察结束时仍未知最终清仓用时","scene":"限五日，数据只剩两天且仍有余股","why":"只知道两天还没有清完。第三至第五天能否完成尚不可见，应单列这次记录。","trap":"若前两天已全部卖出，就已知在五天内通过，即使行情随后截止。"}]},{"title":"策略消融","difficulty":"高手","cards":[{"id":"p-ablation","name":"单项消融","rule":"从完整方案只移除一个模块再比较","scene":"保留其他设置，关掉原有止损模块","why":"比较完整版本与仅删除止损的版本，估计止损在其余规则存在时的贡献。","trap":"同时去掉止损又换了选股池，收益差无法单独算给止损。"},{"id":"p-interaction","name":"模块交互","rule":"比较同一改动在两种设置下的增量","scene":"加甲多赚1点，有乙时加甲多赚4点","why":"用乙开、关两种情况下甲的增量作差，交互贡献为 4 − 1 = 3 个百分点。","trap":"甲和乙单用各多赚 1 点，同时用恰好多赚 2 点，按加法口径交互为零。"},{"id":"p-cash-match","name":"等仓位对照","rule":"统一各期投入股市的资金比例","scene":"新方案经常空半仓，旧版也降到一半","why":"让同日股票仓位可比，检查防守效果有多少来自少持股、多留现金。","trap":"两版全年平均仓位相同，一版恰好在大跌前减仓，逐日风险仍不同。"},{"id":"p-peer-match","name":"配对样本","rule":"为每只入选股找背景相近的参照股","scene":"给每只高分股找同业同规模的邻居","why":"在同日、同行业、相近规模内配对，比较后续表现，降低可观察差异的干扰。","trap":"即使规模和行业都相近，两只股票仍可能有不同的负债和流动性。"},{"id":"p-random-screen","name":"随机剔除对照","rule":"按原过滤数量随机删除候选股","scene":"每轮从五十只里抽签排除十只","why":"保持剔除数量与配权规则一致，多次抽签形成参照分布，检查指定过滤条件是否有额外作用。","trap":"随机方案只删一只，原方案却删十只，集中度差异也会改变结果。"},{"id":"p-static-allocation","name":"固定配比基线","rule":"按固定比例再平衡，替代动态切换","scene":"每月都把大小盘重新配回五五开","why":"让两边使用相同的底层篮子和调仓日，再比较随信号调整配比的方案。","trap":"起初各投一半后一直不调仓，涨跌会把权重带离五五开。"},{"id":"p-timing-placebo","name":"日期安慰剂","rule":"人为挪动事件时点，检验时点特异性","scene":"把所有事件整体后移七天再看表现","why":"把原事件移到预先约定的伪日期，持有期不变。若相同效应仍出现，需排查宽泛的趋势或季节性。","trap":"只把持有期从一天改到八天，事件起点仍在原处。"},{"id":"p-neighborhood","name":"邻域敏感性","rule":"轻微改变参数，观察表现是否突变","scene":"窗口取19、20、21日，只有中间大赚","why":"相邻参数结果差异很大，说明该处对窗口设置敏感，值得另取数据复核。","trap":"附近三个参数都盈利，也可能受到同一轮市场上涨带动。"},{"id":"p-break-even","name":"成本盈亏平衡","rule":"求恰好吃掉毛增益的单位交易成本","scene":"增益千元，多交易50万，费率上限？","why":"按双边成交金额合计 50 万元、线性新增费用计算，1,000 ÷ 500,000 = 0.2%，即 20 个基点。","trap":"若成交金额合计改成 100 万元，同样收益只够承担 10 个基点。"},{"id":"p-concentration","name":"等集中度对照","rule":"使两组权重平方和一致再比较","scene":"两队都持十只，调到相同有效持股数","why":"对满仓多头组合，按权重平方和的倒数计算有效持股数。匹配该值有助于比较组合集中程度相近的方案。","trap":"一队十股均分，另一队半仓押一股。名义只数相同，集中度却相差很大。"}]},{"title":"样本外验证","difficulty":"高手","cards":[{"id":"p-walk","name":"滚动窗口","rule":"每轮只用最近固定长度的历史训练","scene":"每季更新，始终只保留最近十二季","why":"固定保留近三年共 12 个季度。每轮纳入新季度，同时移除最早的一个季度。","trap":"只规定每季度更新一次，没有交代是否丢弃旧样本，无法确定窗口类型。"},{"id":"p-expanding","name":"扩展窗口","rule":"训练起点不变，终点逐次后移","scene":"从同一基年出发，每次多纳入一年","why":"第一轮使用 2015 至 2019 年，第二轮使用 2015 至 2020 年，训练历史逐轮增长。","trap":"每轮都保留五年且起点跟着移动，训练历史长度不会增长。"},{"id":"p-nested","name":"嵌套验证","rule":"内层负责选参，外层评估整套流程","scene":"每个训练段里再划出小考来选参数","why":"在每个外层训练段内部按时间比较候选，确定参数后，才在对应外层测试段评估。","trap":"把外层分数拿回来挑参数，外层也参与了选择。"},{"id":"p-purge","name":"跨界标签剔除","rule":"剔除训练期结束时尚未结算的标签","scene":"五日收益需读到下月，月末剔除谁？","why":"训练样本的目标收益必须在边界前已经兑现。若本月最后一周的标签要读下月行情，就要排除这些行。","trap":"评分当天在训练期内，不能保证这行对应的未来收益也已全部可见。"},{"id":"p-holdout","name":"封存留出集","rule":"把最终评估区间与所有选择隔离","scene":"最后一年只在定稿后打开一次","why":"参数、特征和判断标准都在此前确定，最后一年只评估冻结版本。","trap":"看后觉得效果不好，再改规则重测，原先那一年就已参与开发。"},{"id":"p-fwer","name":"族错误率","rule":"一组检验中至少一次误报的概率","scene":"十个无效信号里至少误报一次的风险","why":"假设十项检验互相独立、每项误报率 5%，至少一次误报的概率是 1 减去 0.95 的十次方，约 40.1%。","trap":"把十次误报率相加得到 50%，同一次试验可能多项误报，事件会重叠。"},{"id":"p-bonferroni","name":"邦费罗尼校正","rule":"把整组容许的误报概率平均分给各项","scene":"总额度5%，二十项统一用多小的门槛？","why":"20 项统一使用 5% ÷ 20 = 0.25% 的门槛，在各项检验有效时控制整组至少一次误报的概率。","trap":"逐项都用 5% 当门槛，整组至少一次误报的概率可能超过 5%。"},{"id":"p-fdr","name":"错误发现率","rule":"入选结果中误报比例的期望值","scene":"各轮先算入选者误报占比，再求均值","why":"每轮用误报数除以入选数，无入选时按零记。对这些比例取期望，就是错误发现率。","trap":"一轮有一次误报、共选出十项，这轮误报占比是 10%，只问有没有误报则答案是有。"},{"id":"p-block","name":"分块自助法","rule":"有放回地抽取连续时段留住局部依赖","scene":"估区间时整周抽样，同一周可抽多遍","why":"以连续交易日组成的块为单位重采样，保留块内的时间结构。块长应与依赖程度相匹配。","trap":"把每天独立抽出来，会打散一段连跌中的相邻关系。"},{"id":"p-locked-direction","name":"方向冻结","rule":"只在训练期决定因子取高分还是低分","scene":"测试期相关转负，仍按原定高分组考核","why":"选高还是选低本身也是一项选择。应在训练期确定，再按原方向记录评估结果。","trap":"如果每年结束后再挑当年较好的一端，结果混入了当年行情。"}]},{"title":"数据审计","difficulty":"高手","cards":[{"id":"p-price-base","name":"复权基准漂移","rule":"复权锚点变化改写历史绝对价位","scene":"分红后重跑，旧日低价股名单变了","why":"用随截止日变化的前复权价格判断历史股价门槛，后来的分红可能改写过去的入池资格。","trap":"同一窗口两端价格同比例缩放，涨跌幅可保持不变，绝对价格筛选却可能变化。"},{"id":"p-vintage","name":"版本回填","rule":"用后续修订值覆盖早期可见的旧值","scene":"退回年初查询，预案金额已变成终稿","why":"按每个历史时点当时可得的版本还原数据，才能保留从预案到实施发生的变化。","trap":"记录了首次预案日期，也不能把后来才确定的终稿金额配到该日期。"},{"id":"p-ingestion","name":"接入延迟","rule":"信息公开后还要等到系统实际可读","scene":"九点公告，九点半下单，十点才入库","why":"若策略只能从这条数据管道读取信息，九点半的决策仍拿不到这条公告。","trap":"两条数据源看到同一公告的时间不同，不能共用更早的接入时间。"},{"id":"p-inner-join","name":"内连接丢样","rule":"只保留两张表都有的记录","scene":"左表十天，右表缺两天，合后剩八天","why":"按日期取交集会把右表缺少的两天从左表一并删除。先保留持仓日，再给缺失字段加标记。","trap":"右表缺了一天数据，不能据此认定账户那天没有持仓。"},{"id":"p-fan-out","name":"多对多膨胀","rule":"同一键在两表多行使匹配数相乘","scene":"同股同日两笔成交配三条标签成六行","why":"两笔成交各连到三条标签，拼表后有六行。若原金额随行复制，直接加总会放大三倍。","trap":"匹配后六行的交易编号都合法，仍可能把同一笔钱统计多次。"},{"id":"p-alignment","name":"行序错配","rule":"按位置拼接让分数配错股票收益","scene":"两表行数相同，重排一表后IC突变","why":"只重排行顺序不应改变股票配对。先按证券和日期核对键，再比较评分与后续收益。","trap":"一表先列甲股，另一表先列乙股，即使行数相同也不能逐行相配。"},{"id":"p-missing","name":"缺失值混淆","rule":"将未观测的数值当成真实的零","scene":"未披露研发费的公司被归为零投入","why":"未披露与明确披露零元应分别标注。否则缺资料的公司也可能在排序中取得确定名次。","trap":"一家公司明确报零，另一家还没有报表，两者的证据不同。"},{"id":"p-partial-batch","name":"批次不完整","rule":"部分证券尚未更新就读取整批结果","scene":"收盘任务显示今天，仍有两成股票未到","why":"日历日期已更新，不代表全部目标证券都已加载。应核对预期名单、数据时间与完成标记。","trap":"文件存在且能正常打开，仍可能只写入了第一批证券。"},{"id":"p-stale-cache","name":"缓存未失效","rule":"输入或公式变化后仍命中旧计算结果","scene":"改成十日窗口，日志还在读五日旧值","why":"检查缓存标识是否包含窗口、公式和输入版本，再独立重算少量记录验证。","trap":"只重命名结果目录，却继续复用同一份旧因子缓存，问题仍会保留。"},{"id":"p-double-count","name":"分红重复计入","rule":"收益已含派息又把同笔现金加到账户","scene":"用含息总回报算净值后又入账现金红利","why":"若价格收益序列已包含这笔分红，另外再加同一笔股息就重复计算了。","trap":"若使用不含红利的实际股价路径，单独登记应收股息可能恰好是必需的。"}]}];
+  'use strict';
+// Local-only interchange format. Neither imports nor exports carry IDs, notes,
+// progress, file paths or other metadata outside the six public text fields.
+const CustomDeck = (() => {
+  const fields = ['name', 'rule', 'scene', 'why', 'trap'];
+  const labels = ['概念', '原理', '应用场景', '解析', '易错点'];
+  const limits = [10, 28, 32, 160, 160];
+  const template = [
+    labels.join(','),
+    '重复行,同一个键出现多条相同记录,同股同日的收盘记录被导入两次,先按股票和日期检查重复行再决定如何合并。,只看日期会误删其他股票。',
+    '单位换算,比较前统一计量单位,一张表用元另一张表用万元,先将万元乘以一万再按元比较。,直接相减会把单位差异当成数值差异。',
+    '缺失值,应有数据的格子没有有效观测,某股昨收一栏为空白,先查清数据缺失的原因。,缺失不代表昨收为零。',
+    '异常值,某次观测远离其余记录,连续九天收盘约十元有一天报千元,先核对行情和记录口径。,极端数值未必是录入错误。',
+    '时间排序,按时间先后排列记录,求昨天的值前发现日期顺序错乱,在同一只股票内按日期升序排列。,按文件中的行号取值未必得到上一个交易日。',
+    '字段类型,确认数据以文本或数值等形式保存,股票代码读成整数后开头的零消失,读入时将代码指定为文本。,数值相同不表示显示的代码完全一致。'
+  ].join('\r\n');
+
+  function clean(value, label, max, optional = false) {
+    if (value == null && optional) return '';
+    if (value == null) throw Error(label + '不能为空。');
+    if (typeof value !== 'string') throw Error(label + '应为文本。');
+    if (/[<>]/u.test(value)) throw Error(label + '请使用纯文本，比较大小可用全角符号 ＜ 或 ＞。');
+    if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u200b\u202a-\u202e\u2066-\u2069\ufffd]/u.test(value))
+      throw Error(label + '含有异常字符，请移除隐藏符号或将文件另存为 UTF-8。');
+    const text = value.trim().replace(/\s+/gu, ' ');
+    if (!optional && !text) throw Error(label + '不能为空。');
+    if (Array.from(text).length > max) throw Error(label + '最多 ' + max + ' 个字。');
+    return text;
+  }
+
+  function normalize(data, lineNumbers) {
+    if (!data || !Array.isArray(data.cards)) throw Error('请提供题目数组 cards，每组包含概念、原理和应用场景。');
+    if (data.cards.length < 4 || data.cards.length > 100)
+      throw Error('每套题库需要 4 到 100 组，当前有 ' + data.cards.length + ' 组。');
+    const title = clean(data.title, '题库名', 14, true) || '我的题库';
+    const seen = [new Map(), new Map(), new Map()];
+    const cards = Array.from(data.cards, (row, i) => {
+      const at = lineNumbers ? '第 ' + lineNumbers[i] + ' 行' : '第 ' + (i + 1) + ' 组';
+      if (!row || typeof row !== 'object' || Array.isArray(row)) throw Error(at + '需要一组题目字段。');
+      const card = {};
+      fields.forEach((key, j) => {
+        const label = at + '「' + labels[j] + '」';
+        const value = Object.prototype.hasOwnProperty.call(row, key) ? row[key] : row[labels[j]];
+        const text = clean(value, label, limits[j], j >= 3);
+        if (j < 3) {
+          const identity = text.normalize('NFKC').replace(/\s/gu, '').toLowerCase();
+          const previous = seen[j].get(identity);
+          if (previous) throw Error(label + '和' + previous + '重复，请改成能唯一配对的内容。');
+          seen[j].set(identity, at);
+        }
+        card[key] = text;
+      });
+      return card;
+    });
+    return {title, cards};
+  }
+
+  function validate(data) {
+    return normalize(Array.isArray(data) ? {cards: data} : data);
+  }
+
+  // Track physical line numbers even for spreadsheet cells with line breaks.
+  function delimited(text, sep) {
+    const rows = [];
+    let row = [], field = '', quoted = false, closed = false, line = 1, start = 1;
+    for (let i = 0; i <= text.length; i++) {
+      const ch = text[i] ?? '\n';
+      if (quoted) {
+        if (ch === '"') {
+          if (text[i+1] === '"') { field += '"'; i++; }
+          else { quoted = false; closed = true; }
+        } else {
+          if (ch === '\n') line++;
+          field += ch;
+        }
+      } else if (ch === sep || ch === '\n') {
+        row.push(field.trim());
+        field = ''; closed = false;
+        if (ch === '\n') {
+          if (row.some(Boolean)) rows.push({line: start, cells: row});
+          row = []; start = ++line;
+        }
+      } else if (closed) {
+        if (ch.trim()) throw Error('第 ' + line + ' 行引号结束后请使用分隔符。');
+      } else if (ch === '"') {
+        if (field.trim()) throw Error('第 ' + line + ' 行含未转义的双引号，请用两个双引号表示一个。');
+        field = ''; quoted = true;
+      } else field += ch;
+    }
+    if (quoted) throw Error('第 ' + start + ' 行的双引号未闭合。');
+    return rows;
+  }
+
+  function markdown(text) {
+    const rows = [];
+    for (const [i, raw] of text.split('\n').entries()) {
+      const line = raw.trim();
+      if (!line) continue;
+      const cells = [];
+      let field = '';
+      for (let j = line[0] === '|' ? 1 : 0; j < line.length; j++) {
+        if (line[j] === '\\' && line[j+1] === '|') { field += '|'; j++; }
+        else if (line[j] === '|') { cells.push(field.trim()); field = ''; }
+        else field += line[j];
+      }
+      if (field) cells.push(field.trim());
+      if (rows.length === 1 && cells.every(c => /^:?-+:?$/.test(c))) continue;
+      if (cells.some(Boolean)) rows.push({line:i+1, cells});
+    }
+    return rows;
+  }
+
+  function fromRows(rows) {
+    const header = rows.shift();
+    if (!header) throw Error('没有读到表格，请参考示例表头。');
+    const names = header.cells.map(cell => cell.toLowerCase());
+    const columns = fields.map((key, i) => {
+      const matches = names.flatMap((name, j) => name === key || name === labels[i] ? [j] : []);
+      if (matches.length > 1) throw Error('表头「' + labels[i] + '」重复。');
+      if (!matches.length && i < 3)
+        throw Error('表头缺少「' + labels[i] + '」，请使用概念、原理、应用场景三列，解析和易错点可选。');
+      return matches[0];
+    });
+    const cards = rows.map(({line, cells}) => {
+      if (cells.length > names.length) throw Error('第 ' + line + ' 行的列数超过表头，请用双引号包住含英文逗号的内容。');
+      return Object.fromEntries(fields.map((key,i) => [key, cells[columns[i]]]));
+    });
+    return normalize({cards}, rows.map(row=>row.line));
+  }
+
+  function parse(source) {
+    if (typeof source !== 'string' || !source.trim()) throw Error('请先选择文件或粘贴题库内容。');
+    if (source.length > 262144 || new TextEncoder().encode(source).length > 262144)
+      throw Error('题库大小不能超过 256 KB。');
+    let text = source.trim().replace(/\r\n?/g, '\n');
+    const fenced = text.match(/^```[^\n]*\n([\s\S]*?)\n```$/);
+    if (fenced) text = fenced[1].trim();
+    if (/^[\[{]/.test(text)) {
+      let data;
+      try { data = JSON.parse(text); }
+      catch { throw Error('JSON 格式有误，请检查双引号、逗号和括号。'); }
+      return validate(data);
+    }
+    const header = text.split('\n', 1)[0];
+    if (header.includes('\t')) return fromRows(delimited(text, '\t'));
+    if (header.includes('|')) return fromRows(markdown(text));
+    return fromRows(delimited(text, ','));
+  }
+
+  const exportJSON = data => JSON.stringify(validate(data), null, 2);
+  return Object.freeze({parse, validate, template, exportJSON});
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = CustomDeck;
+
+  'use strict';
+// Each browser owns its library. The game only receives the selected normalized pack.
+function makeLibrary({popup,activate,active,forget}){
+  const $=id=>document.getElementById(id);
+  const prefix='quantplayground.library.';
+  const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+  const fields=['name','rule','scene','why','trap'];
+  const labels=['概念','原理','应用场景','解析','易错点'];
+  const limits=[10,28,32,160,160];
+  const packs=new Map();
+  const tab=(id,label,style='dark')=>'<button id="'+id+'" class="'+style+'">'+label+'</button>';
+  const buttons=(...btns)=>'<div class="row">'+btns.join('')+'</div>';
+  const example=()=>({...CustomDeck.parse(CustomDeck.template),title:'数据排错'});
+  const error='<p id="packError" role="alert"></p>';
+  const header='<p class="privacy">仅保存在当前浏览器，换设备前请导出备份。游戏不会上传题目。</p>';
+  function report(e){
+    const out=$('packError');
+    if(out){out.textContent=e.message;out.scrollIntoView({block:'nearest'})}
+  }
+  function show(title,body){popup(title,'<div class="studio">'+body+'</div>')}
+  function download(filename,text,type){
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([text],{type}));a.download=filename;
+    document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  }
+  function refresh(){
+    try{
+      packs.clear();
+      for(let i=0;i<localStorage.length;i++){
+        const key=localStorage.key(i);
+        if(!key?.startsWith(prefix))continue;
+        const id=key.slice(prefix.length);
+        if(!/^[a-z0-9]+$/.test(id))continue;
+        try{packs.set(id,{id,...CustomDeck.validate(JSON.parse(localStorage.getItem(key)))})}catch{}
+      }
+    }catch{}
+  }
+  function open(){
+    refresh();
+    const list=Array.from(packs.values()).sort((a,b)=>b.id.localeCompare(a.id));
+    const entries=list.map(p=>'<section class="myPack"><div><strong>'+safe(p.title)+'</strong>　'+p.cards.length+' 组'+
+      (active()===p.id?' · 正在玩':'')+'</div><div class="packTools">'+
+      tab('play'+p.id,'开玩','cta')+tab('edit'+p.id,'编辑')+tab('out'+p.id,'导出')+tab('drop'+p.id,'删除')+'</div></section>').join('');
+    show('我的题库',header+buttons(tab('importPack','导入题库','cta'),tab('writePack','手动出题'))+
+      (active()?buttons(tab('backStandard','返回内置题库')):'')+
+      (entries||'<div class="lesson demo"><b>把笔记变成一局消消乐</b><p>每组写一个概念、一个原理和一个应用场景，凑齐 4 组就能玩。</p>'+
+        '<p class="demoLine">重复行　·　相同记录出现多次　·　同股同日数据录了两遍</p>'+tab('samplePack','试试 6 组示例题')+'</div>')+
+      error+buttons(tab('downloadCSV','下载 CSV 模板','linkButton'),tab('guidePack','用自己的知识库出题','linkButton')));
+    $('importPack').onclick=importPack;
+    $('writePack').onclick=()=>edit({title:'',cards:Array.from({length:4},()=>({}))});
+    if($('samplePack'))$('samplePack').onclick=()=>edit(example());
+    if($('backStandard'))$('backStandard').onclick=()=>activate(null);
+    $('downloadCSV').onclick=template;
+    $('guidePack').onclick=guide;
+    for(const p of list){
+      $('play'+p.id).onclick=()=>activate(p);
+      $('edit'+p.id).onclick=()=>edit(p);
+      $('out'+p.id).onclick=()=>download('我的题库-'+p.title.replace(/[^a-zA-Z0-9一-龥_-]/g,'_')+'.json',CustomDeck.exportJSON(p),'application/json');
+      $('drop'+p.id).onclick=()=>{
+        show('删除题库','<p>将从本机移除「'+safe(p.title)+'」及其游戏进度。此操作无法撤销。</p>'+error+
+          buttons(tab('cancelDrop','保留题库'),tab('confirmDrop','确认删除','cta')));
+        $('cancelDrop').onclick=open;
+        $('confirmDrop').onclick=()=>{
+          try{localStorage.removeItem(prefix+p.id)}catch{return report(Error('当前浏览器不允许删除本地记录。'))}
+          packs.delete(p.id);forget(p.id);
+          if(active()===p.id)activate(null);
+          open();
+        };
+      };
+    }
+  }
+  function template(){download('量化知识消消乐-出题模板.csv','\uFEFF'+CustomDeck.template,'text/csv;charset=utf-8')}
+  function guide(){
+    const prompt='请只根据我指定的笔记，整理 10 组能唯一配对的学习卡。只输出 Markdown 表格，列名依次为概念、原理、应用场景、解析、易错点。前 3 列各自不能重复，字数分别不超过 10、28、32，后两列各不超过 160 字。剔除隐私、未经证实的结论、引文和链接。不要用尖括号，材料不足请告诉我。';
+    show('用知识库出题','<p>在自己的知识库工具里选几篇笔记，用下面的提示词整理，再检查每组是否只有一个正确配法。</p>'+
+      '<textarea readonly id="promptPack" rows="7" aria-label="出题提示词">'+prompt+'</textarea>'+
+      '<small>粘贴前核对事实并去掉敏感内容。游戏只读取你选的题目表，不会连接知识库。</small>'+
+      buttons(tab('copyPrompt','复制提示词'),tab('goImport','粘贴题目','cta')));
+    $('copyPrompt').onclick=async()=>{
+      try{await navigator.clipboard.writeText(prompt);$('copyPrompt').textContent='已复制'}
+      catch{$('promptPack').select();$('copyPrompt').textContent='请手动复制'}
+    };
+    $('goImport').onclick=importPack;
+  }
+  function importPack(){
+    show('导入题库','<p>选取本地文件，或粘贴带表头的表格。支持 CSV、TSV、Markdown 和 JSON，每套 4 至 100 组。</p>'+
+      '<label class="picker">选择文件<input type="file" id="packFile" accept=".csv,.tsv,.txt,.md,.json,text/csv,application/json,text/plain"></label>'+
+      '<label>粘贴内容<textarea id="packText" rows="5" spellcheck="false" placeholder="概念,原理,应用场景,解析,易错点"></textarea></label>'+
+      '<small>前三列必填，解析和易错点可选。文件请使用 UTF-8，最大 256 KB。内容只在本机读取。</small>'+
+      error+buttons(tab('cancelImport','返回'),tab('previewPack','预览题目','cta'))+
+      buttons(tab('downloadCSV','下载 CSV 模板','linkButton'),tab('fillDemo','填入示例','linkButton')));
+    $('downloadCSV').onclick=template;
+    $('cancelImport').onclick=open;
+    const field=$('packText');
+    $('fillDemo').onclick=()=>{field.value=CustomDeck.template;$('packError').textContent=''};
+    $('packFile').onchange=async e=>{
+      const f=e.target.files[0];
+      if(!f)return;
+      field.value='';$('packError').textContent='';
+      if(f.size>262144)return report(Error('文件不能超过 256 KB。'));
+      try{field.value=await f.text()}catch{if(field.isConnected)report(Error('文件读取失败，请粘贴文本。'))}
+    };
+    $('previewPack').onclick=()=>{
+      try{edit(CustomDeck.parse(field.value))}catch(e){report(e)}
+    };
+  }
+  function edit(source){
+    show(source.id?'编辑题库':'设计题库','<label>题库名称<input id="packTitle" value="'+safe(source.title)+'" placeholder="例如　我的财报笔记" autocomplete="off"></label>'+
+      '<p><small>每套 4 至 100 组。点开题目即可编辑，前三项必填，解析和易错点可选。</small></p>'+
+      '<div id="packRows"></div>'+tab('addCard','＋ 加一组','linkButton')+error+
+      (source.id?'<small>保存修改后，这套题的进度将重新计算。可先返回导出原题备份。</small>':'')+
+      '<div class="editControls">'+buttons(tab('cancelEdit','返回'),tab('savePack','保存并开玩','cta'))+'</div>'+
+      buttons(tab('playOnce','仅试玩，不保存','linkButton')));
+    const rows=$('packRows');
+    function number(){
+      Array.from(rows.children).forEach((d,i)=>d.querySelector('summary').textContent=(i+1)+'　'+(d.querySelector('input').value||'待填写'));
+      $('addCard').disabled=rows.children.length>=100;
+    }
+    function append(card={},expand=false){
+      const d=document.createElement('details');
+      d.innerHTML='<summary></summary>'+fields.map((key,i)=>'<label>'+labels[i]+' <small>最多 '+limits[i]+' 字</small>'+
+        (i<1?'<input class="q-'+key+'" value="'+safe(card[key]||'')+'">':'<textarea class="q-'+key+'" rows="2">'+safe(card[key]||'')+'</textarea>')+'</label>').join('')+
+        '<button class="linkButton">移除这组</button>';
+      d.open=expand;
+      d.querySelector('input').oninput=number;
+      d.querySelector('button').onclick=()=>{d.remove();number()};
+      rows.append(d);return d;
+    }
+    source.cards.forEach((card,i)=>append(card,i===0));
+    number();
+    $('addCard').onclick=()=>{const d=append({},true);number();d.querySelector('input').focus()};
+    $('cancelEdit').onclick=open;
+    function play(persist){
+      let normalized;
+      try{
+        normalized=CustomDeck.validate({title:$('packTitle').value,cards:Array.from(rows.children,d=>
+          Object.fromEntries(fields.map(key=>[key,d.querySelector('.q-'+key).value])))});
+      }catch(e){
+        const at=Number(e.message.match(/第 (\d+) 组/)?.[1]);
+        if(at&&rows.children[at-1])rows.children[at-1].open=true;
+        return report(e);
+      }
+      const id=Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+      if(!persist){activate({...normalized,id,temporary:true});return}
+      const dest=source.id||id;
+      try{localStorage.setItem(prefix+dest,JSON.stringify(normalized))}
+      catch{return report(Error('本机存储不可用或已满。可以选择仅试玩，或先导出并移除不用的题库。'))}
+      if(source.id&&JSON.stringify(normalized.cards)!==JSON.stringify(source.cards))forget(source.id);
+      activate({...normalized,id:dest});
+    }
+    $('savePack').onclick=()=>play(true);
+    $('playOnce').onclick=()=>play(false);
+  }
+  return {open};
+}
+
+  'use strict';
+const Game = (() => {
+  const HINTS = 2;
+  function mix(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  const HAND = 4;
+  function create(level, previousIds=[], {review=[], seen=[]}={}) {
+    const pool = level.cards.map(c => c.id);
+    if (pool.length<HAND || new Set(pool).size!==pool.length) throw Error("题目编号重复或不足");
+    const required=[...new Set(review)];
+    if (required.length>HAND || required.some(id=>!pool.includes(id))) throw Error("复习题不属于本关");
+    // Only a requested review can override the previous-hand exclusion in a full pool.
+    const fresh = pool.filter(id=>!required.includes(id) && !previousIds.includes(id));
+    const ids = [...required, ...mix(fresh.filter(id=>!seen.includes(id))),
+      ...mix(fresh.filter(id=>seen.includes(id))),
+      ...mix(pool.filter(id=>!required.includes(id)&&previousIds.includes(id)))].slice(0,HAND);
+    const state = {columns:[ids, ids, ids], solved:[], score:0, streak:0, bestStreak:0,
+      mistakes:0, hints:HINTS, missed:[]};
+    shuffle(state);
+    return state;
+  }
+  function shuffle(s) {
+    const old = s.columns;
+    const live = id => !s.solved.includes(id);
+    if (old[0].filter(live).length < 2) return false;
+    // Preserve empty slots. Avoid a completely aligned triple on the initial deal.
+    for (let t=0; t<40; t++) {
+      const cols = old.map(col => {
+        const pool = mix(col.filter(live));
+        return col.map(id => live(id) ? pool.pop() : id);
+      });
+      if (t < 39 && (cols.every((col,c) => col.every((id,i) => old[c][i] === id)) ||
+          cols[0].some((id,i) => live(id) && id===cols[1][i] && id===cols[2][i]))) continue;
+      s.columns = cols;
+      return true;
+    }
+  }
+  function available(s, id) {
+    return s.columns[0].includes(id) && !s.solved.includes(id);
+  }
+  function match(s, ids) {
+    if (!Array.isArray(ids) || ids.length !== 3 || ![0,1,2].every(c=>available(s,ids[c]))) {
+      throw Error("要从每列各选一张尚未消除的牌");
+    }
+    const id=ids[0];
+    if (ids.some(x=>x!==id)) {
+      s.streak=0;
+      s.mistakes++;
+      if (!s.missed.includes(id)) s.missed.push(id);
+      return {ok:false, points:0};
+    }
+    s.solved.push(id);
+    s.streak++;
+    s.bestStreak=Math.max(s.bestStreak,s.streak);
+    const points=100+(s.streak-1)*20;
+    s.score+=points;
+    return {ok:true,points};
+  }
+  function hint(s, picks=[]) {
+    if (s.hints<=0) return null;
+    const anchor=picks.find(x=>available(s,x)) || s.columns[0].find(x=>available(s,x));
+    if (!anchor) return null;
+    const column=[0,1,2].find(c=>picks[c]!==anchor && (picks.includes(anchor) || c!==0));
+    if (column===undefined) return null;
+    s.hints--;
+    return {column,id:anchor,anchor};
+  }
+  // Hints affect the star rating, not the score of a match.
+  function stars(s) {
+    if (s.solved.length!==s.columns[0].length) return 0;
+    return s.mistakes===0 && s.hints===HINTS ? 3 : s.mistakes<=2 ? 2 : 1;
+  }
+  return {create,match,shuffle,hint,stars,HINTS,HAND};
+})();
+if (typeof module!=='undefined' && module.exports) module.exports=Game;
+
+  'use strict';
+// Original sprites on a virtual pixel grid. All assets are drawn locally.
+const Art=(()=>{
+  function raster(w,h,fn) {
+    const c=document.createElement('canvas');c.width=w;c.height=h;
+    const g=c.getContext('2d');
+    const box=(x,y,w,h,k)=>{g.fillStyle=k; g.fillRect(Math.round(x),Math.round(y),w,h)};
+    const oval=(cx,cy,rx,ry,k)=>{
+      for(let i=-ry;i<=ry;i++){
+        const span=Math.round(rx*Math.sqrt(1-i*i/((ry+.2)**2)));
+        box(cx-span,cy+i,span*2+1,1,k);
+      }
+    };
+    const line=(a,b,x,y,w,k)=>{
+      const n=Math.max(Math.abs(x-a),Math.abs(y-b),1);
+      for(let i=0;i<=n;i++) box(a+(x-a)*i/n,b+(y-b)*i/n,w,w,k);
+    };
+    const shape=(k,...rows)=>{
+      rows.forEach(([x,y,w,h=1])=>box(x,y,w,h,k));
+    };
+    fn({g,c,box,oval,line,shape});
+    return c.toDataURL('image/png');
+  }
+  const ink='#111738', white='#fffbeb', cool='#9ab7fb',violet='#525aab',gold='#ffbf43',orange='#fb7836';
+  const star=(g,x,y,s,color)=>{
+    g.fillStyle=color;g.fillRect(x-s,y,s*2+1,1);g.fillRect(x,y-s,1,s*2+1);
+    if(s>=3)g.fillRect(x-1,y-1,3,3);
+  };
+  const cat=raster(80,86,({line,box,oval,shape,g})=>{
+    // A striped tail, little boots, oxygen pack, and one waving paw.
+    for(const [k,w] of [[ink,9],[orange,5]]){
+      const a=w===9?0:2;
+      [[49,60,60,67],[60,67,69,66],[69,66,72,60],[72,60,72,55]].forEach(p=>line(p[0]+a,p[1]+a,p[2]+a,p[3]+a,w,k));
+    }
+    shape(white,[74,57,5,4],[70,67,4,5],[60,68,3,5]);
+    shape(ink,[43,38,19,24],[60,41,5,17],[12,39,18,17],[8,33,13,16],[5,35,6,9],[11,30,7,7]);
+    shape(violet,[51,40,9,20],[59,43,4,13]);
+    shape(gold,[58,44,4,7],[59,53,3,2]);
+    line(15,42,24,48,9,cool);line(16,41,24,47,6,white);
+    oval(13,40,6,6,cool);oval(12,39,5,5,white);box(13,32,3,7,white);
+    box(15,45,7,3,orange);
+    for(const [x,y] of [[21,63],[40,63]]){
+      box(x,y,15,13,ink);box(x-2,y+8,17,8,ink);
+      box(x,y+15,13,3,ink);box(x+2,y+1,11,11,cool);box(x+2,y+1,7,9,white);
+      box(x,y+10,13,5,violet);box(x,y+10,12,3,cool);box(x+2,y+7,11,3,orange);
+    }
+    oval(38,55,18,15,ink);oval(38,55,16,13,cool);oval(36,53,14,12,white);
+    box(23,60,30,4,violet);box(25,60,25,2,cool);
+    box(28,50,18,14,ink);box(30,52,14,10,violet);box(32,53,10,4,'#70ebf6');box(32,53,6,2,white);
+    box(32,59,4,2,gold);box(38,59,4,2,'#ff89aa');
+    line(51,46,55,55,11,ink);line(53,48,57,55,7,cool);line(54,48,57,55,5,white);
+    box(55,53,9,3,orange);oval(61,60,6,5,ink);oval(61,59,4,4,cool);oval(60,58,3,3,white);
+    // Radio antenna and helmet.
+    line(54,18,61,6,3,ink);line(55,19,62,7,1,cool);oval(63,6,4,4,ink);oval(63,6,2,2,orange);box(62,4,2,2,white);
+    oval(38,27,27,24,ink);oval(38,27,25,22,cool);oval(37,25,24,21,white);
+    shape(ink,[10,21,9,15],[8,24,7,9],[58,20,9,15],[63,23,6,9]);
+    shape(violet,[11,24,5,9],[61,23,5,9]);shape('#62e3ff',[11,24,3,6],[64,24,2,6]);
+    oval(37,27,23,18,ink);oval(37,27,21,16,'#234589');oval(37,25,20,14,'#2865aa');
+    shape('#7fe6ff',[18,23,2,5],[19,20,2,4],[21,18,3,3],[23,16,4,3],[27,14,5,2],[53,20,2,3]);
+    shape('#fff',[20,21,2,3],[22,19,2,2],[24,17,3,2]);
+    for(const x of [22,43]){
+      box(x,17,9,12,ink);box(x+2,19,5,9,orange);box(x+3,21,4,6,'#ffb1a4');
+    }
+    oval(37,32,16,11,ink);oval(37,32,14,10,white);oval(37,29,13,6,'#ffb350');
+    shape('#f88137',[34,23,2,4],[38,23,2,4],[42,24,2,3]);
+    shape(white,[36,29,2,5],[35,31,4,4],[30,34,13,6]);
+    shape(ink,[28,29,3,5],[43,29,3,5],[36,34,3,2],[35,36,2],[38,36,2],[33,35,2],[40,35,2]);
+    shape('#ff9490',[25,34,5,2],[44,34,5,2]);
+    star(g,6,19,3,'#ffeb87');star(g,73,39,3,'#affffc');star(g,7,57,2,'#f5ca71');
+  });
+  const planet=raster(118,80,({g,box,oval,shape})=>{
+    const ring=(start,end)=>{
+      for(let t=start;t<end;t+=.007) {
+        const u=57*Math.cos(t),v=13*Math.sin(t);
+        box(57+u*.94+v*.34,38-u*.34+v*.94,4,5,'#6151bc');
+        box(57+u*.94+v*.34,37-u*.34+v*.94,4,3,'#d49cfa');
+        box(57+u*.94+v*.34,37-u*.34+v*.94,4,1,'#fff4ec');
+      }
+    };
+    ring(Math.PI,2*Math.PI);
+    const n=33;
+    for(let y=-n;y<=n;y++)for(let x=-n;x<=n;x++){
+      const d=x*x+y*y;
+      if(d>n*n) continue;
+      const band=Math.floor((y+x*.3+Math.sin(x*.19)*1.4)/3);
+      const light=(x+13)**2+(y+16)**2;
+      const ramp=['#b5ffed','#66f8eb','#32dcd9','#24b8d7','#2090c7','#2968c0','#3d4aad','#392f89'];
+      let idx=Math.floor(Math.sqrt(light)/8)+([0,3,4,8,11].includes((band+24)%12)?1:0);
+      if(d>30**2&&x+y<-10)idx=1;
+      if(d>32**2)idx=x+y<0?0:7;
+      box(59+x,39+y,1,1,ramp[Math.min(idx,7)]);
+    }
+    shape('#9cfff6',[34,25,3,4],[36,22,3,3],[39,19,4,3],[44,15,5,2],[50,13,3,2]);
+    ring(0,Math.PI);
+    star(g,105,44,3,'#ffeba3');star(g,18,23,2,'#adebff');star(g,97,7,3,'#fff5fb');
+  });
+  const palette={k:ink,w:white,b:'#77d5ff',a:'#5693fa',c:'#74fff1',v:'#6166b7',g:gold,o:orange,r:'#ff6167',p:'#e599ff',d:'#af64ed',s:'#331c61',y:'#ffed72',j:'#4568c5'};
+  function pixel(rows){
+    return raster(Math.max(...rows.map(s=>s.length)),rows.length,({box})=>{
+      rows.forEach((row,y)=>[...row].forEach((ch,x)=>{if(palette[ch])box(x,y,1,1,palette[ch])}));
+    });
+  }
+  const sprites={cat,planet};
+  Object.entries({
+    pad:['     kkkkk         ','     kccck         ','   kkkkckkkkkkk    ','  kwwwwwwwwwwwwk   ',' kwccccccccccccck  ',' kwcckkccccccrcck  ','kwccckkcccccrrrcck ','kwckkkkkkccccccgck ','kwckkkkkkccvvcyygk ','kbccckkcccvvccggbk ','kbbcckkccccccccbbk ','kabbcckkkkkkccbbak ','kaabbkk    kkbbakk ','kkakkk      kkkak  ',' kkk          kk   '],
+    star:['      ss      ','     syys     ','     syys     ','    sywwys    ','sssssywgysssss','syyywwygggggos',' syywyyggggos ','  syyyggggos  ','   syygggos   ','  syygggggos  ','  syggssggos  ','  sgos  sgos  ','  sos    sos  ','  ss      ss  '],
+    fire:['      r       ','      rr      ','     roor     ','     roor     ','  r roogor    ','  rrroggorr r ','  rooggggorrr ',' rooggwygggor ',' roggywwyggor ',' rogywwwyygor ',' rggyywwyygor ','  rogyyyygor  ','   roggggor   ','    rrrrrr    '],
+    bulb:['     gg     ','   ggyygg   ','  gywwyyyg  ',' gywwyyyyyg ',' gywyyyyyyg ',' gyyyyyyygg ',' gyyggyyggg ','  gyyyyggg  ','   ggyygg   ','    gggg    ','    bbbb    ','    aaaa    ','     vv     '],
+    crown:['      gg      ','  g   yy   g  ',' gygggyygggyg ','  gyggyyggyg  ','  gooyyyyogg  ','   gyyyyyyg   ','   ggoooogg   '],
+    flag:['vvwwww    ','vwggggwwww','vwyggggggw','vwoooogggw','vwwooooggw','v  wwwwwww','v         ','v         ','v         ','av        ','aaaa      '],
+    coin:['    ooooo    ','  ooyyyygoo  ',' oyyooooogo  ','oyyoggoggogo ','oyoggygggogo ','oyoggwgggogo ','oyoggwgggogo ','oyoggwgggogo ','oyoggygggogo ','oggoooooogoo ',' oggyyyyggo  ','  ooggggoo   ','    oooo     ']
+  }).forEach(([k,v])=>sprites[k]=pixel(v));
+  const img=(k,cls='')=>'<img draggable="false" alt="" class="pixel '+cls+'" src="'+sprites[k]+'">';
+  // Each ridge consists of a contrasting lit edge and darker terraces.
+  function sky(canvas,width=innerWidth,height=innerHeight) {
+    const w=canvas.width=Math.max(260,Math.round(width/2.5)), h=canvas.height=Math.round(height/(width/w));
+    const g=canvas.getContext('2d');
+    let seed=7353;
+    const rand=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
+    const grad=g.createLinearGradient(0,0,0,h);
+    for(const [p,c] of [[0,'#090e2b'],[.4,'#17194b'],[.76,'#33216b'],[.94,'#7942a0'],[1,'#fe89ab']]) grad.addColorStop(p,c);
+    g.fillStyle=grad;g.fillRect(0,0,w,h);
+    function haze(x,y,r,c){
+      let a=g.createRadialGradient(x,y,0,x,y,r);
+      a.addColorStop(0,c);a.addColorStop(1,'transparent');g.fillStyle=a;g.fillRect(0,0,w,h);
+    }
+    haze(w*.18,h*.51,w*.33,'#254bba66');haze(w*.86,h*.48,w*.32,'#6733ae80');
+    const colors=['#8c9aec','#fff0ca','#e4f4ff','#d9a1ff','#5778d7'];
+    for(let i=0;i<w*h/380;i++){
+      let x=Math.floor(w*rand()),y=Math.floor(h*rand()),size=rand();
+      g.globalAlpha=.22+rand()*.74;
+      star(g,x,y,size>.985?3:size>.945?1:0,colors[Math.floor(rand()*5)]);
+    }
+    g.globalAlpha=1;
+    for(const [a,b] of [[.12,.6],[.79,.16],[.91,.62],[.24,.09],[.03,.46]]){
+      const x=Math.round(w*a),y=Math.round(h*b);
+      for(let i=0;i<24;i++){
+        g.fillStyle='rgba(171,187,255,'+(.65-.027*i)+')';
+        g.fillRect(x+i,y-Math.floor(i*.5),2,1);
+      }
+      star(g,x,y,1,'#d6ebff');
+    }
+    for(let k=0;k<3;k++){
+      let y=0;
+      const edge=['#956feb','#7150c2','#5042a0'][k];
+      const shadow=['#56479f','#342974','#181847'][k];
+      for(let x=0;x<w;x+=2) {
+        const margin=Math.abs(x/w-.5)*2;
+        const mountain= Math.max(0,margin-.44)**2;
+        y=Math.round(.67*y+(rand()-.5)*5);
+        const base=Math.floor(h*(.91+.035*k-mountain*(.7-k*.1))+
+          (3+margin*4)*Math.sin(x*.062+.7*k)+5*Math.sin(x*.167+2*k))+y;
+        g.fillStyle=edge;g.fillRect(x,base,2,h);
+        g.fillStyle=shadow;g.fillRect(x,base+Math.floor(rand()*3+1),2,h);
+        g.fillStyle=edge;
+        if(rand()<.4) g.fillRect(x,base+Math.floor(rand()*8+2),2+Math.floor(rand()*4),1);
+        if(k===2){
+          g.fillStyle='#0e1137';g.fillRect(x,base+7+Math.floor(Math.sin(x*.16)*4),2,h);
+        }
+      }
+    }
+  }
+  return {img,sky,sprites};
+})();
+
+  'use strict';
+(()=>{
+  const $=id=>document.getElementById(id), $$=sel=>Array.from(document.querySelectorAll(sel));
+  const symbols={
+    plus:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8m-4-4h8"/>',
+    share:'<circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4m-6 8 6 4"/>',
+    help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2M12 17h.01"/>',
+    book:'<path d="M12 6Q8 3 2 5v14q5-2 10 1 5-3 10-1V5Q16 3 12 6v14M6 9h2m-2 4h2"/>',
+    sound:'<path d="M11 4 5 9H2v6h3l6 5zM15 8q4 4 0 8m3-11q7 7 0 14"/>',
+    mute:'<path d="M11 4 5 9H2v6h3l6 5zM16 9l6 6m0-6-6 6"/>',
+    down:'<path d="m6 9 6 6 6-6"/>', close:'<path d="m6 6 12 12M18 6 6 18"/>',
+    shuffle:'<path d="M3 6h2q3 0 5 3m4 6q2 3 5 3h2M3 18h2c6 0 8-12 14-12h2m-3-3 3 3-3 3m0 6 3 3-3 3"/>',
+    reset:'<path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/>',
+    check:'<path d="m4 12 6 6L20 6"/>',
+    target:'<circle cx="11" cy="13" r="9"/><circle cx="11" cy="13" r="4"/><path d="m11 13 8-8m-3 3 1-5 4-2v3l2 1-3 3z"/>',
+    cube:'<path d="m12 2 9 5v10l-9 5-9-5V7l9-5zM3 7l9 5 9-5m-9 5v10M7 5l9 5"/>',
+    momentum:'<path d="M3 18 10 11l4 4 7-10m-7 0h7v7"/>',
+    turnover:'<path d="M20 10a8 8 0 0 0-14-4l-3 4m0-6v6h6m-5 4a8 8 0 0 0 14 4l3-4m0 6v-6h-6"/>',
+    volatility:'<path d="M2 12h4l4-9 4 18 4-9h4"/>',
+    amplitude:'<path d="M7 3v4m-3 0h6v8H4zm3 8v5M17 5v6m-3 0h6v6h-6zm3 6v4"/>',
+    graph:'<path d="M4 20v-6h3v6zm6 0V9h3v11zm6 0V4h3v16z"/>',
+    coin:'<circle cx="12" cy="12" r="9"/><path d="m8 7 4 5 4-5m-8 5h8m-8 3h8m-4-3v6"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+    pie:'<path d="M10 3A9 9 0 1 0 21 14H10zM14 2v8h8a9 9 0 0 0-8-8z"/>',
+    flag:'<path d="M4 21V4c6-4 10 4 16 0v10c-6 4-10-4-16 0"/>',
+    search:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
+    arrow:'<path d="M3 12h18m-7-7 7 7-7 7"/>'
+  };
+  function icon(k){
+    return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'+symbols[k]+'</svg>';
+  }
+  const img=Art.img;
+  $$('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
+  $$('[data-art]').forEach(el=>el.innerHTML=img(el.dataset.art));
+  let resizeFrame;
+  function sky(){cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>Art.sky($('sky')))}
+  sky();window.addEventListener('resize',sky);
+  const fields=['name','rule','scene'];
+  const html=val=>String(val).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+  const playURL='https://tummerzgg.github.io/quant-playground/';
+  const mainKey='quantplayground.match.v2';
+  let Deck=Builtins,key=mainKey,pack=null;
+  const localGames=new Map();
+  const modes=[...new Set(Deck.map(level=>level.difficulty))];
+  const modeOf=n=>modes.indexOf(Deck[n].difficulty);
+  const inMode=m=>Deck.map((_,i)=>i).filter(i=>modeOf(i)===m);
+  const number=n=>inMode(modeOf(n)).indexOf(n)+1;
+  const caption=n=>pack?'我的题库':Deck[n].difficulty+' · 第 '+number(n)+' 关';
+  const listOf=n=>Deck[n].cards.map(card=>card.id);
+  const modeText=['看懂定义，练习简单计算','根据交易与研究场景选择方法','诊断研究设计中的偏差与漏洞'];
+  let cards;
+  function bindCards(){
+    cards=new Map(Deck.flatMap((level,n)=>level.cards.map((c,i)=>[c.id,{...c,n,i}])));
+  }
+  const glyphs=[[],['graph','coin','pie','flag'],['pie','graph','momentum','turnover'],['volatility','pie','graph','coin'],['amplitude','target','graph','momentum'],['clock','search','volatility','book']];
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const unique=ids=>Array.from(new Set(ids));
+  function valid(s,l){
+    if(!s||s.columns?.length!==3||!Deck[l])return false;
+    const ids=s.columns[0];
+    if(!Array.isArray(ids)||ids.length!==Game.HAND||unique(ids).length!==Game.HAND||ids.some(id=>cards.get(id)?.n!==l))return false;
+    return s.columns.every(col=>col.length===ids.length&&ids.every(id=>col.includes(id)))&&
+      [s.solved,s.missed].every(a=>Array.isArray(a)&&a.length===unique(a).length&&a.every(k=>ids.includes(k)))&&
+      [s.score,s.streak,s.bestStreak,s.hints,s.mistakes].every(x=>Number.isSafeInteger(x)&&x>=0)&&s.hints<=Game.HINTS;
+  }
+  let data;
+  function loadGame(){
+  bindCards();
+  data={lv:0,rounds:{},stars:{},best:{},errors:[],sound:true,owned:[],last:{}};
+  try{
+    const old=localGames.get(key)??JSON.parse(localStorage.getItem(key)??(pack?null:localStorage.getItem('quantplayground.match.v1')));
+    if(old){
+      data.lv=Number.isInteger(old.lv)&&Deck[old.lv]?old.lv:0;
+      for(const i of Deck.keys()){
+        if(valid(old.rounds?.[i],i))data.rounds[i]=old.rounds[i];
+        if([1,2,3].includes(old.stars?.[i]))data.stars[i]=old.stars[i];
+        if(Number.isInteger(old.best?.[i]))data.best[i]=old.best[i];
+      }
+      data.errors=unique((old.errors||[]).filter(id=>cards.has(id)));
+      data.sound=old.sound!==false;
+      const rounds=Object.values(data.rounds);
+      data.owned=unique([...(old.owned||[]),...rounds.flatMap(r=>r.solved)].filter(k=>cards.has(k)));
+      modes.forEach((_,m)=>{if(inMode(m).includes(old.last?.[m]))data.last[m]=old.last[m]});
+    }
+  }catch{}
+  }
+  loadGame();
+  function save(){
+    if(pack?.temporary)return;
+    localGames.set(key,data);
+    try{localStorage.setItem(key,JSON.stringify(data))}
+    catch{$('storageNote').hidden=false}
+  }
+  let s,busy=false,picks=[null,null,null],audio,keyboard=false;
+  const modal=$('modal');
+  function tone(notes,duration=.105){
+    if(!data.sound)return;
+    try {
+      audio??=new (window.AudioContext||window.webkitAudioContext)();
+      if(audio.state==='suspended') audio.resume().catch(()=>{});
+      notes.forEach((hz,i)=>{
+        const o=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime+i*duration*.79;
+        o.type='triangle';o.frequency.value=hz;
+        gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.105,t+.012);
+        gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
+        o.connect(gain).connect(audio.destination);o.start(t);o.stop(t+duration+.01);
+      });
+    }catch{}
+  }
+  function soundIcon(){
+    $('sound').innerHTML=icon(data.sound?'sound':'mute');
+    $('sound').setAttribute('aria-label',$('sound').title=data.sound?'关闭音效':'开启音效');
+    $('sound').setAttribute('aria-pressed',String(data.sound));
+  }
+  soundIcon();
+  $('sound').onclick=()=>{data.sound=!data.sound;soundIcon();tone([523,784]);save()};
+  function feedback(html='',bad=false){
+    $('live').classList.toggle('bad',bad);$('live').innerHTML=html;
+    if(html && $('live').getBoundingClientRect().bottom>innerHeight && innerHeight>=520){
+      $('live').scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'});
+    }
+  }
+  function stats(){
+    $('score').textContent=s.score;
+    $('combo').textContent=s.streak;
+    $('hints').textContent=s.hints;
+    $('errCount').hidden=!data.errors.length;
+    $('errCount').textContent=data.errors.length;
+    $('book').setAttribute('aria-label','错题本，'+data.errors.length+' 题');
+    $('count').textContent=s.solved.length+' / 4';
+    $('pips').innerHTML=Array.from({length:4},(_,i)=>'<i class="'+(i<s.solved.length?'on':'')+'"></i>').join('');
+    $('hint').disabled=busy||!s.hints||s.solved.length===4;
+    $('hint').setAttribute('aria-label','提示，剩余 '+s.hints+' 次');
+    $('mix').disabled=busy||s.solved.length>=3;
+    $('review').hidden=!s.solved.length;
+    $('review').innerHTML=s.solved.length===4?img('star','mini')+'通关成绩':icon('book')+'本关解析';
+    $('owned').textContent=data.owned.length+'/'+cards.size;
+    $('album').setAttribute('aria-label','知识图鉴，收集 '+data.owned.length+' / '+cards.size);
+    for(const id of ['levels','reset','review','book','help','album','library','share'])$(id).disabled=busy;
+    $$('#modes button').forEach(b=>b.disabled=busy);
+  }
+  function format(val){
+    return !pack&&val.includes('，')?val.match(/[^，]*，|[^，]+$/g).map(part=>'<span class="phrase">'+html(part)+'</span>').join(''):html(val);
+  }
+  function showBoard(animate=false) {
+    const titles=[!pack&&data.lv<3?'因子':'概念','原理','应用场景'];
+    $('lvnum').textContent=pack?'自选':'第 '+number(data.lv)+' 关';
+    $('lvname').textContent=Deck[data.lv].title;
+    $('levels').setAttribute('aria-label','选择关卡，当前'+caption(data.lv)+'，'+Deck[data.lv].title);
+    $('board').innerHTML=s.columns.map((col,c)=>{
+      const buttons=col.map((id,i)=>{
+        const card=cards.get(id),val=card[fields[c]],index=c*4+i;
+        let inner;
+        if(s.solved.includes(id)){
+          inner='<div class="gone">'+icon('check')+(c===0?html(card.name):'')+'</div>';
+        }else{
+          const sym= c===0?'<i>'+icon(!data.lv&&symbols[id]?id:(glyphs[data.lv]?.[card.i]||['graph','flag','search','clock','pie','book','cube','amplitude','momentum','target'][card.i%10]))+'</i>':'';
+          inner='<button class="tile'+(animate?' deal':'')+'" aria-pressed="false" data-idx="'+index+'" style="--delay:'+((c+i)*33)+'ms" aria-label="'+titles[c]+'，'+html(val)+'">'+sym+'<span>'+format(val)+'</span></button>';
+        }
+        return '<div class="slot">'+inner+'</div>';
+      }).join('');
+      return '<section class="col c'+c+'" aria-label="'+titles[c]+'"><h3><i>'+icon(['cube','book','target'][c])+'</i>'+titles[c]+'</h3><div class="stack">'+buttons+'</div></section>';
+    }).join('');
+    sizePersonal();
+    stats();
+  }
+  function sizePersonal(){
+    const board=$('board');
+    board.style.removeProperty('--room');
+    if(!pack)return;
+    let h=0;
+    for(const t of board.querySelectorAll('.tile>span'))h=Math.max(h,t.offsetHeight+20);
+    board.style.setProperty('--room','max(var(--tile),'+h+'px)');
+  }
+  window.addEventListener('resize',sizePersonal);
+  function setLevel(n,reset=false,focusId=''){
+    data.lv=n;
+    const m=modeOf(n);
+    data.last[m]=n;
+    $('modes').innerHTML=modes.map((label,i)=>'<button data-do="mode-'+i+'" aria-pressed="'+(m===i)+'" title="'+modeText[i]+'"><i aria-hidden="true">'+'<u></u>'.repeat(i+1)+'</i>'+label+'</button>').join('');
+    if(reset||!data.rounds[n]){
+      const prev=data.rounds[n]?.columns[0]||[];
+      const review=focusId?[focusId,...data.errors.filter(id=>id!==focusId&&cards.get(id).n===n)].slice(0,4):[];
+      const before=data.rounds[n]?.before;
+      const fresh=Game.create(Deck[n],prev,{review,seen:Array.isArray(before)?before:[]});
+      fresh.before=prev.slice();
+      data.rounds[n]=fresh;
+    }
+    s=data.rounds[n];busy=false;picks.fill(null);
+    feedback(focusId?'<b>错题重练</b>　「'+html(cards.get(focusId).name)+'」已在本局，试着一次答对。':'');showBoard(true);save();
+    if(s.solved.length===4)finish();
+  }
+  function pos(el){const n=Number(el.dataset.idx);return [Math.floor(n/4),n%4]}
+  const tiles=()=>$$('.tile');
+  function highlight(){
+    for(const t of tiles()){
+      const [c,i]=pos(t);
+      t.setAttribute('aria-pressed',String(picks[c]===s.columns[c][i]));
+    }
+  }
+  function burst(t,points){
+    if(reduced.matches||!t.animate)return;
+    const {x,y,width,height}=t.getBoundingClientRect();
+    const cx=x+width/2,cy=y+height/2;
+    for(let i=0;i<12;i++){
+      const spark=document.createElement('span'),a=i*Math.PI/6;
+      spark.className='spark';
+      spark.style.cssText='background:'+['#fff1a1','#84fffa','#dabbff','#fff'][i%4]+';width:7px;height:7px;left:'+cx+'px;top:'+cy+'px';
+      document.body.append(spark);
+      const r=45+Math.random()*45;
+      spark.animate([{transform:'scale(1.3)'},{opacity:0,transform:'translate('+Math.cos(a)*r+'px,'+Math.sin(a)*r+'px) rotate(90deg) scale(.3)'}],{duration:490+Math.random()*260,easing:'ease-out'}).onfinish=()=>spark.remove();
+    }
+    if(points){
+      const b=document.createElement('span');b.className='bonus';b.textContent='+'+points;
+      b.style.left=cx-30+'px';b.style.top=cy-18+'px';document.body.append(b);
+      b.animate([{transform:'translateY(0)'},{transform:'translateY(-65px)',opacity:0}],{duration:960,easing:'ease-out'}).onfinish=()=>b.remove();
+    }
+  }
+  function submit(){
+    busy=true;
+    const [a,b,c]=picks,answer=cards.get(a);
+    const {ok,points}=Game.match(s,picks);
+    const marked=$$('.tile[aria-pressed=true]');
+    marked.forEach((t,i)=>{
+      t.classList.remove('deal');
+      t.classList.add(ok?'hit':'wrong');if(ok)burst(t,i===1?points:0);
+    });
+    if(ok){
+      if(!data.owned.includes(a))data.owned.push(a);
+      if(!s.missed.includes(a))data.errors=data.errors.filter(id=>id!==a);
+      tone([523,659,784,880+s.streak*35]);
+      feedback('<b>+'+points+'　'+html(answer.name)+'</b>　'+html(answer.why||answer.rule));
+    }else{
+      data.errors=unique([a,...data.errors]);
+      tone([310,207],.15);
+      const wrong=a!==b && a!==c?'原理和场景':a!==b?'原理':'场景';
+      feedback('<b>'+html(answer.name)+' · 再试试'+wrong+'</b>　'+html(answer.trap||'再看看三张卡能否相互解释。')+' <button class="explain" data-do="book">看解析</button>',true);
+    }
+    stats();save();
+    setTimeout(()=>{
+      busy=false;picks.fill(null);
+      if(ok)showBoard();
+      else{marked.forEach(t=>t.classList.remove('wrong'));highlight();stats()}
+      if(s.solved.length===4)finish();
+      else if(keyboard)tiles()[0]?.focus({preventScroll:true});
+    },reduced.matches?90:ok?460:610);
+  }
+  function choose(el){
+    if(busy||!el)return;
+    const [c,i]=pos(el),id=s.columns[c][i];
+    if(s.solved.includes(id))return;
+    picks[c]=picks[c]===id?null:id;
+    highlight();
+    if(picks.every(Boolean))submit();
+    else {
+      tone([picks[c]?[440,554,659][c]:330],.086);
+      if(keyboard&&picks[c]){
+        const next=[(c+1)%3,(c+2)%3].find(x=>!picks[x]);
+        tiles().find(t=>pos(t)[0]===next)?.focus({preventScroll:true});
+      }
+    }
+  }
+  $('board').onclick=e=>choose(e.target.closest('.tile'));
+  $('mix').onclick=()=>{
+    if(!busy&&Game.shuffle(s)){
+      picks.fill(null);showBoard(true);tone([392,440,523]);feedback('已重新洗牌，得分和连击保持不变。');save();
+    }
+  };
+  $('hint').onclick=()=>{
+    if(busy)return;
+    const tip=Game.hint(s,picks);
+    if(!tip)return;
+    // Keep only selections consistent with the anchor. One hint resolves one relationship.
+    const target=tip.id;
+    const hasPick=picks.includes(target);
+    picks=picks.map(x=>x===target?target:null);
+    if(!hasPick)picks[0]=target;
+    picks[tip.column]=target;
+    highlight();stats();save();
+    if(picks.every(Boolean)){submit();return}
+    const need=['第一列','原理','应用场景'][picks.indexOf(null)];
+    tone([523,698]);
+    feedback('<b>提示</b>　已标出「'+html(cards.get(target).name)+'」的两张卡，试着补上'+need+'。');
+    if(keyboard)tiles().find(t=>pos(t)[0]===picks.indexOf(null))?.focus({preventScroll:true});
+  };
+
+  function popup(title,html){
+    $('modalTitle').textContent=title;
+    $('modalBody').innerHTML=html;
+    if(!modal.open)modal.showModal();
+    modal.scrollTop=0;
+    $('close').focus({preventScroll:true});
+  }
+  const action=(id,label,style='cta')=>'<button class="'+style+'" data-do="'+id+'">'+label+'</button>';
+  const row=(...btns)=>'<div class="row">'+btns.join('')+'</div>';
+  const rating=n=>'<div class="rank" aria-label="'+n+' 星">'+[1,2,3].map(i=>img('star',i<=n?'':'empty')).join('')+'</div>';
+  function tabs(m,cmd){
+    return '<div class="tabs">'+modes.map((name,i)=>'<button data-do="'+cmd+'-'+i+'" aria-pressed="'+(m===i)+'">'+name+'</button>').join('')+'</div>';
+  }
+  const learned=n=>listOf(n).filter(id=>data.owned.includes(id));
+  function levels(m=modeOf(data.lv)){
+    if(pack)return library.open();
+    const completion=inMode(m).filter(i=>data.stars[i]).length;
+    const html=inMode(m).map(i=>{
+      const partial=data.rounds[i];
+      const status=partial&&partial.solved.length<4&&(partial.mistakes||partial.solved.length||partial.hints<Game.HINTS)
+        ?'继续 · '+partial.solved.length+'/4 组':data.stars[i]?'最佳 '+data.best[i]+' 分 · 换题':'随机抽 4 组';
+      return '<button class="'+(i===data.lv?'current':'')+'" data-do="level-'+i+'"><span>0'+number(i)+'　'+Deck[i].title+'</span>'+rating(data.stars[i]||0)+'<small>'+status+'</small></button>';
+    }).join('');
+    popup('选择关卡　'+completion+' / 6',tabs(m,'tab')+'<p class="note">'+modeText[m]+'</p><div class="chooser">'+html+'</div><div class="row"><small>每关 10 组，普通换题不会抽到上一局的题。</small></div>');
+  }
+  function album(m=modeOf(data.lv)){
+    if(pack)return topic(0);
+    const items=inMode(m).map(n=>{
+      const count=learned(n).length;
+      return '<button class="shelf" data-do="topic-'+n+'"><b>'+Deck[n].title+'</b><span><i style="width:'+count*10+'%"></i></span><small>'+count+' / 10</small>'+icon('down')+'</button>';
+    }).join('');
+    popup('知识图鉴　'+data.owned.length+' / '+cards.size,tabs(m,'shelf')+
+      '<p class="note">消除一组，解锁一条知识和反例。</p>'+items+
+      row(action('sources','题库从哪里来？','dark'),action('close','继续游戏')));
+  }
+  function topic(n){
+    const ids=learned(n),done=data.rounds[n]?.solved.length===4;
+    popup(Deck[n].title+'　'+ids.length+' / '+Deck[n].cards.length,
+      (ids.length?ids.map((id,i)=>lesson(id,i===0,false)).join(''):'<p>这个主题还没有解锁的知识，去配对看看吧。</p>')+
+      row(pack?action('library','我的题库','dark'):action('shelf-'+modeOf(n),'返回图鉴','dark'),action('level-'+n,done?'再抽一局':'进入本关')));
+  }
+  function sources(){
+    popup('题库从哪里来？','<p><strong>内置题库 · v2.1.1</strong>　三个难度，18 个主题，共 180 组。每次开新局都在本机抽题，无需登录或联网。</p>'+
+      '<p>选题参考作者整理的 A 股量化知识地图和公开的金融指标定义。配对、讲解和反例均为本游戏编写。题目中的公司、数值和实验结果均是教学设例。</p>'+
+      '<p>高手关练习如何验证和排查误差。能选出合适的检查方法，不等于相关策略已经通过验证。</p>'+
+      '<p>用「我的题库」导入自编题目。题目和进度只保存在当前浏览器。分享游戏链接仅分享内置题库。</p><p>我怎样把研究笔记整理成能复习的问题？<a class="textLink" rel="noreferrer" href="https://bbs.quantclass.cn/thread/97237">看量化知识中枢 MCP 分享帖</a></p>'+
+      row(action('album','查看图鉴','dark'),action('close','知道了')));
+  }
+  function help(){
+    popup('玩法说明','<p><strong>如何换题</strong>　顶部选择入门、进阶或高手，点关卡名切换主题。内置关卡从 10 组中随机抽 4 组，普通换题避开上一局，同一关连续玩三局能遇到全部 10 组。洗牌只调整位置。</p><p><strong>每列各选一张</strong>　把因子或概念、原理和应用场景凑成一组。顺序不限，再点一次可以取消。选满三张自动判定。</p>'+
+      '<p><strong>我的题库</strong>　可手填或导入 4 到 100 组自编题。每局抽四组，题量少于八组时可能重复。点击顶部难度回到内置题库。</p>'+
+      '<div class="lesson"><b>配对示例</b><p>均线 → 一段时间的平均收盘价 → 最近三天收盘价为 9、10、11 元，三日均线为 10 元。</p></div>'+
+      '<p><strong>分数与星星</strong>　每组 100 分，每多一次连击多得 20 分。答错只会中断连击，并将第一列的知识点加入错题本。每关四组，满分 520 分。</p>'+
+      '<p>无错且不用提示得三星。其余答错不超过两次得两星，完成至少一星。每关可用两次提示，洗牌不扣分。</p>'+
+      '<p><strong>错题复习</strong>　点错题本里的重练会抽到指定题。新局第一次就答对该题即可移出。消除过的组合会收入图鉴。</p>'+
+      '<small>方向键移动，回车或空格选牌，Esc 清空选择或关闭窗口。题中数值为教学示例。浏览器允许时，进度自动保存在本地。</small>'+
+      row(action('sources','题库从哪里来？','dark'),action('close','知道了')));
+  }
+  function lesson(id,open,practice){
+    const c=cards.get(id);
+    return '<details '+(open?'open':'')+'><summary>'+html(c.name)+(practice?' · '+Deck[c.n].difficulty+' · '+html(Deck[c.n].title):'')+'</summary>'+
+      '<p><b>'+html(c.rule)+'</b></p><p>'+html(c.scene)+'</p>'+(c.why?'<p>'+html(c.why)+'</p>':'')+
+      (c.trap?'<div class="tip">易错点　'+html(c.trap)+'</div>':'')+
+      (practice?row(action('retry-'+id,'重练这道题','dark')):'')+'</details>';
+  }
+  function book(){
+    const n=data.errors.length;
+    popup('错题本'+(n?' · '+n+' 题':''),n?
+      '<p>重练时一次答对，就能移出错题本。</p>'+data.errors.map((id,i)=>lesson(id,i===0,true)).join(''):
+      '<div class="note"><p>暂时没有需要复习的错题。</p><small>配错的知识点会收在这里，附上原理、解法和反例。</small></div>'+row(action('close','继续游戏')));
+  }
+  function review(){
+    popup(Deck[data.lv].title+' · 本关解析',s.solved.map((id,i)=>lesson(id,i===0,false)).join('')+
+      row(s.solved.length===4?action('finish','返回成绩'):action('close','继续游戏')));
+  }
+  function reset(n=data.lv,focusId=''){
+    const r=data.rounds[n];
+    if(!r||r.solved.length===4||(!r.solved.length&&!r.mistakes&&r.hints===Game.HINTS)){
+      modal.close();setLevel(n,true,focusId);return;
+    }
+    popup(caption(n)+' · 换题？','<p>「'+html(Deck[n].title)+'」已消除 '+r.solved.length+' 组，得到 '+r.score+' 分。换题会重置本局得分和进度，保留错题、图鉴和历史成绩。</p>'+
+      row(action('close','取消','dark'),action(focusId?'practice-'+focusId:'restart-'+n,focusId?'开始重练':'抽取新题')));
+  }
+  function finish(){
+    const n=data.lv, stars=Game.stars(s), passed=Object.keys(data.stars).length;
+    data.stars[n]=Math.max(data.stars[n]||0,stars);data.best[n]=Math.max(data.best[n]||0,s.score);save();
+    if(pack){
+      tone([523,659,784,1046],.15);
+      popup(Deck[n].title+' · 通关','<div class="finish">'+rating(stars)+'<strong class="points">'+s.score+' 分</strong>'+
+        '<p>本套已收集 '+data.owned.length+' / '+cards.size+' 组　最高分 '+data.best[n]+' 分</p></div>'+
+        row(action('review','本关解析','dark'),action('library','我的题库','dark'),action('restart-0','再来一局'))+
+        action('poster','生成战绩图','share'));
+      return;
+    }
+    const total=Object.keys(data.stars).length, done=total===Deck.length;
+    const m=modeOf(n),group=inMode(m);
+    // Finish the current track first, then offer the next incomplete difficulty.
+    const order=[...group.slice(number(n)),...group.slice(0,number(n)),...inMode((m+1)%3),...inMode((m+2)%3)];
+    const target=order.find(i=>!data.stars[i]);
+    const newWin=passed<Deck.length&&done;
+    const nextText=target===undefined?'选关':modeOf(target)!==m?'挑战'+Deck[target].difficulty:target===n+1?'下一关':'第 '+number(target)+' 关';
+    tone([523,659,784,1046],.15);
+    popup(newWin?'十八关全部通关！':caption(n)+' · '+Deck[n].title+' 通关',
+      '<div class="finish">'+rating(stars)+'<strong class="points">'+s.score+' 分</strong>'+
+      '<p>最高连击 '+s.bestStreak+'　答错 '+s.mistakes+' 次　提示 '+(Game.HINTS-s.hints)+' 次</p>'+
+      '<small>已完成 '+total+' / '+Deck.length+' 关　共获 '+Object.values(data.stars).reduce((a,b)=>a+b,0)+' / '+Deck.length*3+' 颗星</small>'+
+      '<div class="collection">本关图鉴 '+learned(n).length+' / 10　·　总收集 '+data.owned.length+' / '+cards.size+'</div></div>'+
+      row(action('review','本关解析','dark'),action('restart-'+n,'再抽一局','dark'),
+          done?action('levels','返回选关'):action('level-'+target,nextText))+
+      action('poster','生成战绩图','share'));
+  }
+  
+  async function poster(){
+    const btn=$('modalBody').querySelector('.share');
+    if(!btn||btn.disabled)return;
+    btn.disabled=true;
+    const size=1080, canvas=document.createElement('canvas');
+    canvas.width=size;canvas.height=1200;
+    try{
+      const sprites={};
+      await Promise.all(['pad','cat','star','planet'].map(async name=>{
+        const bitmap=new Image();bitmap.src=Art.sprites[name];await bitmap.decode();sprites[name]=bitmap;
+      }));
+      if(!btn.isConnected||!modal.open)return;
+      const bg=document.createElement('canvas');Art.sky(bg,690,767);
+      const g=canvas.getContext('2d');g.imageSmoothingEnabled=false;
+      g.drawImage(bg,0,0,size,1200);
+      const sprite=(id,x,y,w)=>g.drawImage(sprites[id],x,y,w,w*sprites[id].height/sprites[id].width);
+      const label=(text,y,font,color='#f6f8ff',x=540)=>{
+        g.fillStyle=color;g.textAlign='center';g.font=font+' "PingFang SC","Microsoft YaHei",sans-serif';
+        g.fillText(text,x,y);
+      };
+      const panel=(x,y,w,h,color,rad=35)=>{
+        g.fillStyle=color;g.beginPath();g.roundRect(x,y,w,h,rad);g.fill();
+      };
+      sprite('pad',213,83,87);
+      label('量化游乐场  /  QUANT PLAYGROUND',136,'700 31px','#c4ccff',587);
+      label('量化知识消消乐',296,'900 90px','#676ab2');
+      label('量化知识消消乐',286,'900 90px','#fffbe9');
+      panel(91,380,898,600,'#090e31',48);panel(91,365,898,600,'#686fb8',48);panel(95,369,890,592,'#21265a',44);
+      label(pack?'自定义题库挑战':caption(data.lv)+'   ·   '+Deck[data.lv].title,464,'bold 42px','#afffee');
+      for(let i=0;i<3;i++){
+        g.globalAlpha=i<Game.stars(s)?1:.25;sprite('star',370+i*127,i===1?490:510,90);g.globalAlpha=1;
+      }
+      label(s.score+' 分',745,'900 127px','#ffdc6c');
+      panel(167,787,746,3,'#414e8a',1);
+      for(const [x,value,title] of [[303,s.bestStreak,'最高连击'],[540,s.mistakes,'答错次数'],[777,Game.HINTS-s.hints,'提示次数']]){
+        label(value,860,'bold 46px','#fff',x);label(title,915,'600 28px','#cbd2ff',x);
+      }
+      sprite('cat',866,209,185);sprite('planet',16,245,196);
+      label('内置 180 组题　你能拿到 520 分吗？',1056,'bold 38px','#ffffff');
+      label(playURL,1120,'bold 26px','#bdefff');
+      const image=canvas.toDataURL('image/png');
+      popup('我的战绩','<img id="poster" src="'+image+'" alt="'+caption(data.lv)+' '+s.score+' 分">'+
+        row(action('finish','返回成绩','dark'),'<a class="cta" style="display:flex;align-items:center;text-decoration:none" href="'+image+'" download="量化知识消消乐-'+Deck[data.lv].difficulty+'第'+number(data.lv)+'关.png">保存图片</a>')+
+        '<div class="row"><small>也可长按或右键保存，图片不含答案和个人资料。</small></div>');
+    }catch{btn.disabled=false;btn.textContent='生成失败，点击重试'}
+  }
+
+  function openAction(which){
+    if(busy)return;
+    const [cmd,...parts]=which.split('-'),num=parts.join('-');
+    if(cmd==='mode'){
+      const m=Number(num);
+      if(pack){activate(null,m);return}
+      if(m===modeOf(data.lv)){levels();return}
+      const n=data.last[m]??inMode(m)[0];
+      setLevel(n);return;
+    }
+    if(cmd==='tab'){levels(Number(num));return}
+    if(cmd==='shelf'){album(Number(num));return}
+    if(cmd==='topic'){topic(Number(num));return}
+    if(cmd==='practice'){modal.close();setLevel(cards.get(num).n,true,num);return}
+    if(cmd==='review'&&!modal.open&&s.solved.length===4){finish();return}
+    if(cmd==='level'||cmd==='restart'){
+      const n=Number(num);modal.close();setLevel(n,cmd==='restart'||data.rounds[n]?.solved.length===4);return;
+    }
+    if(cmd==='retry'){reset(cards.get(num).n,num);return}
+    ({levels,book,help,review,reset,finish,poster,sources,album,library:()=>library.open(),close:()=>modal.close()})[cmd]?.();
+  }
+  for(const id of ['levels','book','help','review','reset','close','album'])$(id).onclick=()=>openAction(id);
+  document.addEventListener('click',e=>{
+    const btn=e.target.closest('[data-do]');
+    if(btn)openAction(btn.dataset.do);
+    if(e.target===modal){
+      const r=modal.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
+    }
+  });
+  document.addEventListener('pointerdown',()=>keyboard=false);
+  document.addEventListener('keydown',e=>{
+    if(e.metaKey||e.altKey||e.ctrlKey||busy||modal.open)return;
+    keyboard=true;
+    if(e.key==='Escape'){picks.fill(null);highlight();return}
+    const dirs={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
+    if(!dirs[e.key]||!e.target.matches('.tile'))return;
+    const [dx,dy]=dirs[e.key], [c,r]=pos(e.target);
+    e.preventDefault();
+    for(let i=1;i<=4;i++){
+      const col=(c+dx+3)%3,row=(r+dy*i+(dx?i-1:0)+4)%4;
+      const el=$('board').querySelector('[data-idx="'+(col*4+row)+'"]');
+      if(el){el.focus();break}
+    }
+  });
+  const library=makeLibrary({popup,activate,
+    active:()=>pack?.id,
+    forget(id){
+      const k=mainKey+'.'+id;
+      localGames.delete(k);
+      try{localStorage.removeItem(k)}catch{}
+    }
+  });
+  function activate(next,mode){
+    modal.close();
+    const sound=data.sound;
+    pack=next;
+    Deck=pack?[{title:pack.title,difficulty:'自定义',cards:pack.cards.map((card,i)=>({...card,id:'user-'+i}))}]:Builtins;
+    key=pack?mainKey+'.'+pack.id:mainKey;
+    document.body.classList.toggle('personal',!!pack);
+    $('library').setAttribute('aria-pressed',String(!!pack));
+    loadGame();data.sound=sound;
+    const n=mode===undefined?data.lv:data.last[mode]??inMode(mode)[0];
+    setLevel(n,!!pack&&data.rounds[n]?.solved.length===4);
+    window.scrollTo(0,0);
+  }
+  $('library').onclick=library.open;
+  $('share').onclick=()=>{
+    popup('分享游戏','<div class="note"><p>复制链接发给朋友，点开就能玩。</p>'+
+      '<textarea class="playURL" rows="2" readonly spellcheck="false" aria-label="游戏链接">'+html(playURL)+'</textarea>'+
+      row(action('close','返回','dark'),'<button id="copyURL" class="cta">复制链接</button>',navigator.share?'<button id="sendURL" class="dark">系统分享</button>':'')+
+      '<p id="copyStatus" role="status"></p><small>只分享内置 180 组题。你的自编题、错题和进度都留在本机。</small></div>');
+    const field=document.querySelector('.playURL');
+    field.onclick=()=>field.select();
+    if($('sendURL'))$('sendURL').onclick=async()=>{
+      const output=$('copyStatus');
+      try{await navigator.share({title:'量化知识消消乐',url:playURL})}
+      catch(e){if(e.name!=='AbortError')output.textContent='请用复制链接分享'}
+    };
+    $('copyURL').onclick=async()=>{
+      const output=$('copyStatus');
+      try{await navigator.clipboard.writeText(playURL);output.textContent='已复制游戏链接'}
+      catch{field.focus();field.select();output.textContent='请长按或使用复制快捷键'}
+    };
+  };
+  setLevel(data.lv);
+})();
+
+  </script>
+</body>
+</html>
